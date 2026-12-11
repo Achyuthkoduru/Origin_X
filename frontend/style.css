@@ -11,26 +11,30 @@
 }
 
 [data-theme="dark"] {
-  --bg-main: #090C12;
-  --bg-card: #101624;
-  --bg-elevated: #161F33;
-  --bg-glass: rgba(12, 17, 29, 0.82);
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --accent-text: #38BDF8;
-  --border: rgba(255, 255, 255, 0.11);
-  --btn-primary: #3B82F6;
+  --bg-main: #060A17;
+  --bg-card: rgba(15, 23, 46, 0.84);
+  --bg-elevated: rgba(22, 33, 64, 0.9);
+  --bg-glass: rgba(9, 14, 30, 0.84);
+  --text-primary: #F8FBFF;
+  --text-secondary: #B8C7E4;
+  --accent-text: #38F2FF;
+  --border: rgba(96, 175, 255, 0.24);
+  --btn-primary: #00D8FF;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
   background-color: var(--bg-main);
   color: var(--text-primary);
+  overflow-x: hidden;
 }
 
 .font-display {
@@ -45,40 +49,91 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
 }
 
+/* Brightened Multi-Color Aesthetic Dark Theme Backdrop */
 .csm-dark-chromatic-bg {
-  background: radial-gradient(circle at 20% 10%, rgba(37, 99, 235, 0.14), transparent 45%),
-    radial-gradient(circle at 85% 25%, rgba(139, 92, 246, 0.12), transparent 42%),
-    #090C12;
+  background-color: #060A17;
+  background-image:
+    radial-gradient(circle at 12% 12%, rgba(0, 240, 255, 0.20) 0%, transparent 38%),
+    radial-gradient(circle at 86% 18%, rgba(168, 85, 247, 0.22) 0%, transparent 40%),
+    radial-gradient(circle at 82% 80%, rgba(255, 59, 154, 0.16) 0%, transparent 38%),
+    radial-gradient(circle at 16% 84%, rgba(0, 245, 160, 0.15) 0%, transparent 38%),
+    radial-gradient(circle at 50% 45%, rgba(59, 130, 246, 0.12) 0%, transparent 56%);
+  background-attachment: fixed;
 }
 
 .csm-card {
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 12px 32px -12px rgba(2, 6, 23, 0.35);
 }
 
+[data-theme="dark"] .csm-card {
+  box-shadow:
+    0 14px 38px -12px rgba(2, 6, 23, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="dark"] .csm-card:hover {
+  box-shadow:
+    0 18px 46px -14px rgba(0, 240, 255, 0.18),
+    0 8px 30px -12px rgba(168, 85, 247, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+[data-theme="dark"] .csm-hero-hud {
+  box-shadow:
+    0 0 44px rgba(0, 240, 255, 0.16),
+    0 0 72px rgba(168, 85, 247, 0.15),
+    inset 0 0 30px rgba(0, 240, 255, 0.08);
+}
+
+/* Vibrant Brightened Multi-Color Spectrum Text, Bars & Buttons */
 .csm-rgb-text {
-  background: linear-gradient(90deg, #3B82F6, #38BDF8, #D4AF62, #38BDF8, #3B82F6);
-  background-size: 220% auto;
+  background: linear-gradient(
+    90deg,
+    #00F0FF 0%,
+    #60A5FA 22%,
+    #C084FC 46%,
+    #FF3B9A 70%,
+    #FFD166 86%,
+    #00F5A0 100%
+  );
+  background-size: 240% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: csmGradientShift 6s linear infinite;
+  animation: csmGradientShift 5s linear infinite;
 }
 
 .csm-rgb-bg {
-  background: linear-gradient(120deg, #2563EB, #38BDF8, #D4AF62, #6366F1);
+  background: linear-gradient(
+    120deg,
+    #00D8FF 0%,
+    #4F7CFF 28%,
+    #A855F7 56%,
+    #FF3B9A 82%,
+    #FFD166 100%
+  );
   background-size: 240% 240%;
-  animation: csmGradientShift 6s ease infinite;
+  animation: csmGradientShift 5.5s ease infinite;
 }
 
 .csm-rgb-btn {
-  background: linear-gradient(120deg, #2563EB, #0284C7, #D4AF62);
-  background-size: 200% 200%;
-  transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  background: linear-gradient(115deg, #00C8FF 0%, #4F7CFF 35%, #A855F7 70%, #FF3B9A 100%);
+  background-size: 210% 210%;
+  box-shadow:
+    0 8px 24px -6px rgba(0, 216, 255, 0.45),
+    0 4px 18px -4px rgba(168, 85, 247, 0.4);
+  transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.2s ease, background-position 0.35s ease;
 }
 
 .csm-rgb-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  filter: brightness(1.06);
+  background-position: right center;
+  transform: translateY(-1.5px);
+  filter: brightness(1.08);
+  box-shadow:
+    0 12px 30px -6px rgba(0, 240, 255, 0.55),
+    0 6px 24px -4px rgba(255, 59, 154, 0.48);
 }
 
 .csm-rgb-btn:active:not(:disabled) {
@@ -129,21 +184,21 @@ body {
   to { transform: rotate(-360deg); }
 }
 
-.csm-spin-slow { animation: csmSpinSlow 16s linear infinite; }
-.csm-spin-rev { animation: csmSpinRev 11s linear infinite; }
+.csm-spin-slow { animation: csmSpinSlow 14s linear infinite; }
+.csm-spin-rev { animation: csmSpinRev 9s linear infinite; }
 
 @keyframes csmRadarSweep {
   to { transform: rotate(360deg); }
 }
 
-.csm-radar-sweep { animation: csmRadarSweep 4.5s linear infinite; }
+.csm-radar-sweep { animation: csmRadarSweep 3.8s linear infinite; }
 
 @keyframes csmSonarPing {
-  0% { transform: scale(0.85); opacity: 0.75; }
-  100% { transform: scale(1.22); opacity: 0; }
+  0% { transform: scale(0.85); opacity: 0.78; }
+  100% { transform: scale(1.28); opacity: 0; }
 }
 
-.csm-sonar-ping { animation: csmSonarPing 2.4s ease-out infinite; }
+.csm-sonar-ping { animation: csmSonarPing 2.2s ease-out infinite; }
 
 @keyframes csmLaserCurtain {
   0% { top: -15%; }
@@ -151,67 +206,67 @@ body {
   100% { top: -15%; }
 }
 
-.csm-laser-curtain { animation: csmLaserCurtain 3.8s ease-in-out infinite; }
+.csm-laser-curtain { animation: csmLaserCurtain 3.4s ease-in-out infinite; }
 
 @keyframes csmWaveBar {
-  0%, 100% { transform: scaleY(0.55); }
+  0%, 100% { transform: scaleY(0.5); }
   50% { transform: scaleY(1); }
 }
 
 .csm-wave-bar {
   transform-origin: bottom;
-  animation: csmWaveBar 1.2s ease-in-out infinite;
+  animation: csmWaveBar 1.1s ease-in-out infinite;
 }
 
 @keyframes csmShimmerBar {
   0% { filter: brightness(1); }
-  50% { filter: brightness(1.2); }
+  50% { filter: brightness(1.25); }
   100% { filter: brightness(1); }
 }
 
-.csm-shimmer-bar { animation: csmShimmerBar 1.6s ease-in-out infinite; }
+.csm-shimmer-bar { animation: csmShimmerBar 1.5s ease-in-out infinite; }
 
 @keyframes csmAuroraPulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.75; }
-  50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+  0%, 100% { transform: translate(-50%, -50%) scale(0.94); opacity: 0.8; }
+  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
 }
 
 .csm-aurora-pulse { animation: csmAuroraPulse 4s ease-in-out infinite; }
 
 @keyframes csmBokehRise {
-  0% { transform: translateY(0) scale(0.7); opacity: 0; }
-  25% { opacity: 0.7; }
-  100% { transform: translateY(-220px) scale(1.15); opacity: 0; }
+  0% { transform: translateY(0) scale(0.65); opacity: 0; }
+  25% { opacity: 0.85; }
+  100% { transform: translateY(-280px) scale(1.2); opacity: 0; }
 }
 
 .csm-bokeh-rise { animation: csmBokehRise 4.2s linear infinite; }
 
 @keyframes csmStrokeDraw {
-  from { stroke-dashoffset: 480; }
+  from { stroke-dashoffset: 680; }
   to { stroke-dashoffset: 0; }
 }
 
 .csm-stroke-draw {
-  stroke-dasharray: 480;
-  animation: csmStrokeDraw 1.2s ease-out forwards;
+  stroke-dasharray: 680;
+  animation: csmStrokeDraw 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes csmCrownReveal {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: scale(0.76); transform-origin: center; }
+  to { opacity: 1; transform: scale(1); transform-origin: center; }
 }
 
-.csm-crown-reveal { animation: csmCrownReveal 0.8s ease-out both; }
+.csm-crown-reveal { animation: csmCrownReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
 
 @keyframes csmLetterSpring {
-  0% { opacity: 0; transform: translateY(12px) scale(0.9); }
-  70% { opacity: 1; transform: translateY(-2px) scale(1.03); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% { opacity: 0; transform: translateY(16px) scale(0.86); filter: blur(5px); }
+  70% { opacity: 1; transform: translateY(-3px) scale(1.04); filter: blur(0); }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 
 .csm-letter-spring {
   opacity: 0;
-  animation: csmLetterSpring 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: csmLetterSpring 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes csmNebulaDrift {

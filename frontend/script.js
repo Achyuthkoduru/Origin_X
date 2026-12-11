@@ -29,9 +29,9 @@
       accept: 'image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp',
       formats: ['JPG', 'JPEG', 'PNG', 'WEBP'],
       maxSizeMB: 15,
-      color: '#38BDF8',
-      gradient: 'from-[#2563EB] to-[#38BDF8]',
-      badgeBg: 'bg-[#3B82F6]/15 text-[#38BDF8] border-[#3B82F6]/35',
+      color: '#00F0FF',
+      gradient: 'from-[#00B4FF] to-[#00F0FF]',
+      badgeBg: 'bg-[#00F0FF]/15 text-[#38F2FF] border-[#00F0FF]/40',
       lightBadgeBg: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]',
     },
     video: {
@@ -42,9 +42,9 @@
       accept: 'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov',
       formats: ['MP4', 'WEBM', 'MOV'],
       maxSizeMB: 80,
-      color: '#818CF8',
-      gradient: 'from-[#4F46E5] to-[#818CF8]',
-      badgeBg: 'bg-[#6366F1]/15 text-[#A5B4FC] border-[#6366F1]/35',
+      color: '#E879F9',
+      gradient: 'from-[#8B5CF6] to-[#FF3B9A]',
+      badgeBg: 'bg-[#C084FC]/18 text-[#E879F9] border-[#C084FC]/40',
       lightBadgeBg: 'bg-[#EEF2FF] text-[#4338CA] border-[#C7D2FE]',
     },
     audio: {
@@ -55,9 +55,9 @@
       accept: 'audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac',
       formats: ['MP3', 'WAV', 'OGG', 'M4A'],
       maxSizeMB: 30,
-      color: '#34D399',
-      gradient: 'from-[#059669] to-[#14B8A6]',
-      badgeBg: 'bg-[#10B981]/15 text-[#34D399] border-[#10B981]/35',
+      color: '#00F5A0',
+      gradient: 'from-[#00D68F] to-[#00F0FF]',
+      badgeBg: 'bg-[#00F5A0]/15 text-[#00F5A0] border-[#00F5A0]/40',
       lightBadgeBg: 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]',
     },
     text: {
@@ -68,9 +68,9 @@
       accept: '.txt,.md',
       formats: ['TXT', 'ESSAY', 'ARTICLE'],
       maxSizeMB: 5,
-      color: '#F5C76B',
-      gradient: 'from-[#B48A3B] to-[#E8CD8A]',
-      badgeBg: 'bg-[#D4AF62]/15 text-[#F5C76B] border-[#D4AF62]/35',
+      color: '#FFD166',
+      gradient: 'from-[#FF9F1C] to-[#FFD166]',
+      badgeBg: 'bg-[#FFD166]/15 text-[#FFD166] border-[#FFD166]/40',
       lightBadgeBg: 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]',
     },
   };
@@ -80,42 +80,42 @@
       name: 'ACHYUTH',
       initials: 'AC',
       role: 'Backend & Database Architect',
-      rolePillClass: 'text-[#38BDF8]',
+      rolePillClass: 'text-[#00F0FF]',
       focus: 'API Pipelines, Storage & System Architecture',
-      bio: 'Designs the structured scanning workflow, history persistence model, and reliable backend-ready data contracts for CSM KINGS.',
+      bio: 'Designs the structured scanning workflow, history persistence model, and reliable backend-ready data contracts for OriginX.',
       phone: '+91 7780335379',
       email: 'achyuthkoduru@gmail.com',
-      primaryColor: '#38BDF8',
-      glowColor: 'rgba(56, 189, 248, 0.32)',
-      gradient: 'from-[#2563EB] via-[#06B6D4] to-[#38BDF8]',
+      primaryColor: '#00F0FF',
+      glowColor: 'rgba(0, 240, 255, 0.36)',
+      gradient: 'from-[#00B4FF] via-[#00F0FF] to-[#60A5FA]',
       animationType: 'backend-orbit',
     },
     {
       name: 'MAHENDRA',
       initials: 'MH',
       role: 'Product Presenter & Research Lead',
-      rolePillClass: 'text-[#F5C76B]',
+      rolePillClass: 'text-[#FFD166]',
       focus: 'Demo Storytelling, Verification Strategy & Pitch',
       bio: 'Shapes how synthetic media risks are communicated clearly during presentations, walkthroughs, and real-world media checks.',
       phone: '+91 7097138529',
       email: 'kummithimahendrareddy@gmail.com',
-      primaryColor: '#F5C76B',
-      glowColor: 'rgba(245, 199, 107, 0.32)',
-      gradient: 'from-[#D97706] via-[#F59E0B] to-[#F5C76B]',
+      primaryColor: '#FFD166',
+      glowColor: 'rgba(255, 209, 102, 0.36)',
+      gradient: 'from-[#FF8A00] via-[#FFB703] to-[#FFD166]',
       animationType: 'presenter-spotlight',
     },
     {
       name: 'SAI KRISHNA',
       initials: 'SK',
       role: 'Frontend & UI Experience Engineer',
-      rolePillClass: 'text-[#E879F9]',
+      rolePillClass: 'text-[#FF5CB3]',
       focus: 'Interactive Studios, Motion Design & Reporting',
       bio: 'Builds the responsive multi-page studio interfaces, holographic scan overlays, analytics charts, and exportable scan reports.',
       phone: '+91 7013862633',
       email: 'saikrishnaa1234567890@gmail.com',
-      primaryColor: '#E879F9',
-      glowColor: 'rgba(217, 70, 239, 0.32)',
-      gradient: 'from-[#EC4899] via-[#A855F7] to-[#10B981]',
+      primaryColor: '#FF3B9A',
+      glowColor: 'rgba(255, 59, 154, 0.36)',
+      gradient: 'from-[#FF3B9A] via-[#A855F7] to-[#00F5A0]',
       animationType: 'frontend-prism',
     },
   ];
@@ -182,6 +182,7 @@
       rawWm.source ||
       rawWm.ai_source ||
       data?.generator ||
+      data?.ai_generator ||
       data?.ai_source ||
       data?.source ||
       extractedFromVerdict ||
@@ -209,6 +210,139 @@
     };
   }
 
+  // Preprocess camera/paper images (upscale + contrast stretch + adaptive binarization)
+  function preprocessImageForOCR(imageSource) {
+    return new Promise((resolve) => {
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = () => {
+        try {
+          const minTargetWidth = 1800;
+          const scale = img.width < minTargetWidth ? Math.min(3, minTargetWidth / Math.max(1, img.width)) : 1;
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true });
+          if (!ctx) return resolve(imageSource);
+
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = 'high';
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const data = imgData.data;
+          const gray = new Uint8ClampedArray(w * h);
+
+          let minLum = 255;
+          let maxLum = 0;
+          for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+            const lum = Math.round(0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]);
+            gray[p] = lum;
+            if (lum < minLum) minLum = lum;
+            if (lum > maxLum) maxLum = lum;
+          }
+
+          const range = Math.max(1, maxLum - minLum);
+          for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+            const stretched = ((gray[p] - minLum) * 255) / range;
+            const boosted = stretched < 115
+              ? Math.max(0, stretched * 0.72)
+              : Math.min(255, 115 + (stretched - 115) * 1.32);
+            data[i] = data[i + 1] = data[i + 2] = Math.round(boosted);
+            data[i + 3] = 255;
+          }
+
+          ctx.putImageData(imgData, 0, 0);
+          resolve(canvas.toDataURL('image/png'));
+        } catch {
+          resolve(imageSource);
+        }
+      };
+      img.onerror = () => resolve(imageSource);
+
+      if (imageSource instanceof Blob) {
+        const reader = new FileReader();
+        reader.onload = () => { img.src = reader.result; };
+        reader.onerror = () => resolve(imageSource);
+        reader.readAsDataURL(imageSource);
+      } else {
+        img.src = imageSource;
+      }
+    });
+  }
+
+  async function scanTextFromImageWithBackend(imageSource) {
+    let blob = null;
+    if (imageSource instanceof Blob) {
+      blob = imageSource;
+    } else if (typeof imageSource === 'string' && imageSource.startsWith('data:')) {
+      blob = await (await fetch(imageSource)).blob();
+    }
+    if (!blob) throw new Error('Invalid image source');
+
+    const formData = new FormData();
+    formData.append('file', blob, 'scan_text_capture.png');
+
+    const response = await fetch(`${API_BASE_URL}/ocr/scan-text`, {
+      method: 'POST',
+      body: formData,
+    });
+    if (!response.ok) {
+      throw new Error(`OCR endpoint returned HTTP ${response.status}`);
+    }
+    return response.json();
+  }
+
+  async function analyzeTextWithBackend(textContent) {
+    const trimmed = String(textContent || '').trim();
+    const wordCount = trimmed ? trimmed.split(/\s+/).length : 0;
+
+    const response = await fetch(`${API_BASE_URL}/detect/text`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: trimmed }),
+    });
+
+    if (!response.ok) {
+      const err = await response.json().catch(() => ({}));
+      throw new Error(err.detail || `Backend returned HTTP ${response.status}`);
+    }
+
+    const data = await response.json();
+    const aiLikelihood = Math.min(100, Math.max(0, Math.round(Number(data.ai_probability) || 0)));
+    const humanLikelihood = 100 - aiLikelihood;
+    const wm = extractWatermarkInfo(data);
+    const isAI = aiLikelihood >= 50 || /ai-generated/i.test(String(data.verdict || ''));
+
+    const nlpModelName = data?.nlp_details?.model_name || 'NLP Transformer';
+    const findings = Array.isArray(data.signals) && data.signals.length
+      ? data.signals
+      : [
+          `NLP Model (${nlpModelName}): ${aiLikelihood}% AI likelihood across ${wordCount} words.`,
+          `Verdict: ${data.verdict || (isAI ? 'Likely AI-Generated' : 'Likely Human-Written')}.`,
+        ];
+
+    return {
+      id: `scan-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`,
+      category: 'text',
+      name: `Text Analysis (${wordCount} words)`,
+      sizeLabel: `${wordCount} words • ${trimmed.length} chars`,
+      aiLikelihood,
+      humanLikelihood,
+      demoConfidence: `${nlpModelName} • ${data.confidence ?? aiLikelihood}% Conf.`,
+      status: 'NLP Model Verified',
+      isBackendLive: true,
+      watermark: wm,
+      summaryHeadline: data.verdict || (isAI ? 'Likely AI-Generated (NLP Model)' : 'Likely Human-Written'),
+      findings,
+      highlightedSegments: buildTextHighlights(trimmed, aiLikelihood),
+      timestamp: new Date().toISOString(),
+    };
+  }
+
   async function analyzeWithBackend({ category, file, name, sizeBytes = 0 }) {
     if (!(file instanceof Blob)) {
       throw new Error('Demo asset cannot be sent as a binary upload; using local fallback.');
@@ -233,24 +367,25 @@
     const wm = extractWatermarkInfo(data);
     const isAI = aiLikelihood >= 50 || /ai-generated/i.test(String(data.verdict || ''));
 
-    // Final Summary explicitly states which AI generated the media
     const finalSummaryHeadline = isAI
       ? wm.generator
         ? `Generated by ${wm.generator}`
         : 'AI-Generated Content (Neural Artifact Detection)'
       : 'Authentic / Human-Created Content';
 
-    const findings = [
-      isAI
-        ? wm.generator
-          ? `Final Summary: Generated by ${wm.generator} (${data.confidence ?? aiLikelihood}% confidence).`
-          : `Final Summary: AI-Generated content detected via neural model (${data.confidence ?? aiLikelihood}% confidence).`
-        : `Final Summary: Authentic / Human content (${humanLikelihood}% confidence).`,
-      wm.detected
-        ? `Watermark Signature: Verified (${wm.type} — ${wm.generator}).`
-        : 'Watermark Signature: No embedded cryptographic/spectral watermark detected.',
-      `Inspected ${category.toUpperCase()} file "${data.filename || name}" (${formatFileSize(sizeBytes || file.size)}).`,
-    ];
+    const findings = Array.isArray(data.signals) && data.signals.length
+      ? data.signals
+      : [
+          isAI
+            ? wm.generator
+              ? `Final Summary: Generated by ${wm.generator} (${data.confidence ?? aiLikelihood}% confidence).`
+              : `Final Summary: AI-Generated content detected via neural model (${data.confidence ?? aiLikelihood}% confidence).`
+            : `Final Summary: Authentic / Human content (${humanLikelihood}% confidence).`,
+          wm.detected
+            ? `Watermark Signature: Verified (${wm.type} — ${wm.generator}).`
+            : 'Watermark Signature: No embedded cryptographic/spectral watermark detected.',
+          `Inspected ${category.toUpperCase()} file "${data.filename || name}" (${formatFileSize(sizeBytes || file.size)}).`,
+        ];
 
     return {
       id: `scan-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`,
@@ -299,22 +434,22 @@
       image: [
         `Simulated pixel-noise dispersion index: ${(0.28 + (hash % 65) / 100).toFixed(2)} across sampled blocks.`,
         `Edge & chroma transition uniformity score: ${60 + (hash % 36)}/100 in local fallback mode.`,
-        'Note: Start uvicorn on port 8000 for live PyTorch + Watermark detection.',
+        'Note: Start uvicorn on port 8000 for live PyTorch + C2PA Watermark detection.',
       ],
       video: [
         `Simulated inter-frame motion continuity score: ${62 + (hash % 34)}/100 across sampled keyframes.`,
         `Temporal luminance variance check completed on container ${resolvedName}.`,
-        'Note: Start uvicorn on port 8000 for live PyTorch + Watermark detection.',
+        'Note: Start uvicorn on port 8000 for live PyTorch + C2PA Watermark detection.',
       ],
       audio: [
         `Simulated harmonic-to-noise envelope consistency: ${(0.35 + (hash % 58) / 100).toFixed(2)} across vocal bands.`,
         `Prosody & cadence variation index: ${58 + (hash % 38)}/100 in browser fallback.`,
-        'Note: Start uvicorn on port 8000 for live Wav2Vec2 + Watermark detection.',
+        'Note: Start uvicorn on port 8000 for live Wav2Vec2 + C2PA Watermark detection.',
       ],
       text: [
         `Simulated burstiness & lexical rhythm index: ${55 + (hash % 40)}/100 across ${wordCount || 1} words.`,
         'Sentence-level highlights below illustrate relative phrasing variance.',
-        'Stylometric analysis completed locally in browser.',
+        'Note: Start uvicorn on port 8000 for live NLP Transformer text detection.',
       ],
     };
 
@@ -349,28 +484,28 @@
     if (!ctx) return '';
 
     const grad = ctx.createLinearGradient(0, 0, 640, 400);
-    grad.addColorStop(0, '#0F172A');
-    grad.addColorStop(0.55, '#1D4ED8');
-    grad.addColorStop(1, '#0EA5E9');
+    grad.addColorStop(0, '#070B1E');
+    grad.addColorStop(0.5, '#5B21B6');
+    grad.addColorStop(1, '#00B4FF');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, 640, 400);
 
-    ctx.strokeStyle = 'rgba(226, 199, 133, 0.35)';
+    ctx.strokeStyle = 'rgba(0, 240, 255, 0.5)';
     ctx.lineWidth = 2;
     ctx.strokeRect(24, 24, 592, 352);
 
-    ctx.fillStyle = '#F8FAFC';
+    ctx.fillStyle = '#F8FBFF';
     ctx.font = 'bold 28px sans-serif';
-    ctx.fillText('CSM KINGS — SAMPLE PHOTO', 48, 96);
+    ctx.fillText('ORIGINX — SAMPLE PHOTO', 48, 96);
 
-    ctx.fillStyle = '#E2C785';
+    ctx.fillStyle = '#FFD166';
     ctx.font = '16px monospace';
     ctx.fillText('TRUTH BEHIND EVERY PIXEL • DEMO ASSET', 48, 130);
 
     for (let i = 0; i < 12; i++) {
       const x = 52 + i * 46;
       const h = 35 + ((i * 23) % 90);
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(56, 189, 248, 0.45)' : 'rgba(212, 175, 98, 0.45)';
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(0, 240, 255, 0.55)' : i % 3 === 1 ? 'rgba(255, 59, 154, 0.55)' : 'rgba(255, 209, 102, 0.55)';
       ctx.fillRect(x, 310 - h, 28, h);
     }
 
@@ -426,10 +561,10 @@
   function downloadScanReport(record, themeMode = 'dark') {
     if (!record) return;
     const isDark = themeMode === 'dark';
-    const bg = isDark ? '#090C12' : '#F8FAFC';
-    const card = isDark ? '#101624' : '#FFFFFF';
-    const text = isDark ? '#F8FAFC' : '#0F172A';
-    const muted = isDark ? '#94A3B8' : '#475569';
+    const bg = isDark ? '#060A17' : '#F8FAFC';
+    const card = isDark ? '#0F172E' : '#FFFFFF';
+    const text = isDark ? '#F8FBFF' : '#0F172A';
+    const muted = isDark ? '#B8C7E4' : '#475569';
 
     const findingsHtml = (record.findings || [])
       .map((f) => `<li style="margin-bottom:8px;">${escapeHtml(f)}</li>`)
@@ -439,10 +574,10 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>CSM KINGS Scan Report — ${escapeHtml(record.name)}</title>
+  <title>OriginX Scan Report — ${escapeHtml(record.name)}</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: ${bg}; color: ${text}; margin: 0; padding: 32px; }
-    .wrap { max-width: 760px; margin: 0 auto; background: ${card}; border: 1px solid rgba(148,163,184,0.2); border-radius: 20px; padding: 28px; }
+    .wrap { max-width: 760px; margin: 0 auto; background: ${card}; border: 1px solid rgba(0,240,255,0.28); border-radius: 20px; padding: 28px; }
     .muted { color: ${muted}; font-size: 13px; }
     .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 20px 0; }
     .box { background: rgba(148,163,184,0.08); border-radius: 14px; padding: 16px; }
@@ -451,17 +586,17 @@
 </head>
 <body>
   <div class="wrap">
-    <div class="muted">CSM KINGS • TRUTH BEHIND EVERY PIXEL • FORENSIC SCAN REPORT</div>
+    <div class="muted">ORIGINX • TRUTH BEHIND EVERY PIXEL • FORENSIC SCAN REPORT</div>
     <h1 style="margin:8px 0 4px;">${escapeHtml(record.summaryHeadline)}</h1>
     <div class="muted">Target: ${escapeHtml(record.name)} (${escapeHtml(record.sizeLabel)}) • ${escapeHtml(formatTimestamp(record.timestamp))}</div>
     <div class="grid">
       <div class="box">
         <div class="muted">Estimated AI-Generated Likelihood</div>
-        <div class="val" style="color:#38BDF8;">${escapeHtml(record.aiLikelihood)}%</div>
+        <div class="val" style="color:#00F0FF;">${escapeHtml(record.aiLikelihood)}%</div>
       </div>
       <div class="box">
         <div class="muted">Estimated Human-Like Likelihood</div>
-        <div class="val" style="color:#10B981;">${escapeHtml(record.humanLikelihood)}%</div>
+        <div class="val" style="color:#00F5A0;">${escapeHtml(record.humanLikelihood)}%</div>
       </div>
     </div>
     <h3>Analysis Summary</h3>
@@ -474,7 +609,7 @@
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `csm-kings-report-${record.category}-${Date.now()}.html`;
+    a.download = `originx-report-${record.category}-${Date.now()}.html`;
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -482,7 +617,7 @@
   }
 
   function getFaviconDataUrl() {
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#0E131D"/><path d="M18 32L22 20L29 27L32 17L35 27L42 20L46 32Z" fill="#38BDF8"/><text x="32" y="49" text-anchor="middle" fill="#F8FAFC" font-family="sans-serif" font-size="14" font-weight="800">CSM</text></svg>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#00F0FF"/><stop offset="50%" stop-color="#A855F7"/><stop offset="100%" stop-color="#FF3B9A"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#080D1C"/><path d="M20 20 L44 44 M44 20 L20 44" stroke="url(#g)" stroke-width="6.5" stroke-linecap="round"/><circle cx="32" cy="32" r="4.5" fill="#00F0FF"/></svg>`;
     return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
   }
 
@@ -576,7 +711,7 @@
     ScanText: makeLucideIcon('ScanText', '📝'),
   };
 
-  window.CSMKings = {
+  const apiExport = {
     API_BASE_URL,
     STORAGE_KEYS,
     VALID_ROUTES,
@@ -586,6 +721,9 @@
     formatFileSize,
     formatTimestamp,
     analyzeWithBackend,
+    analyzeTextWithBackend,
+    scanTextFromImageWithBackend,
+    preprocessImageForOCR,
     runSimulatedAnalysis,
     createDemoSampleImageDataUrl,
     createDemoSampleWavUrl,
@@ -593,4 +731,7 @@
     getFaviconDataUrl,
     Icons,
   };
+
+  window.CSMKings = apiExport;
+  window.OriginX = apiExport;
 })();

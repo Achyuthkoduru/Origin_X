@@ -8,6 +8,9 @@ const {
   formatFileSize,
   formatTimestamp,
   analyzeWithBackend,
+  analyzeTextWithBackend,
+  scanTextFromImageWithBackend,
+  preprocessImageForOCR,
   runSimulatedAnalysis,
   createDemoSampleImageDataUrl,
   createDemoSampleWavUrl,
@@ -68,32 +71,36 @@ const {
 } = Icons;
 
 // ============================================================================
-// 5 ORIGINAL CSM KINGS SVG LOGO VARIATIONS
+// ORIGINX SVG LOGO VARIATIONS
 // ============================================================================
 
 function RoyalCrownLogo({ size = 'md', animated = false }) {
   const uid = useId().replace(/:/g, '');
   const dims =
     size === 'lg'
-      ? { box: 'w-14 h-14', csm: 'text-3xl', kings: 'text-xs' }
+      ? { box: 'w-14 h-14', brand: 'text-3xl', sub: 'text-xs' }
       : size === 'sm'
-      ? { box: 'w-9 h-9', csm: 'text-lg', kings: 'text-[9px]' }
-      : { box: 'w-11 h-11', csm: 'text-xl', kings: 'text-[10px]' };
+      ? { box: 'w-9 h-9', brand: 'text-lg', sub: 'text-[9px]' }
+      : { box: 'w-11 h-11', brand: 'text-xl', sub: 'text-[10px]' };
 
   return (
     <div className="inline-flex items-center gap-2.5 sm:gap-3 select-none group">
       <div className={`relative ${dims.box} shrink-0 flex items-center justify-center`}>
-        <svg viewBox="0 0 64 64" className="w-full h-full drop-shadow-[0_0_12px_rgba(59,130,246,0.35)]">
+        <svg
+          viewBox="0 0 64 64"
+          className="w-full h-full drop-shadow-[0_0_16px_rgba(0,240,255,0.48)] transition-transform duration-300 group-hover:scale-105"
+        >
           <defs>
-            <linearGradient id={`${uid}-crown`} x1="10" y1="10" x2="54" y2="36" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#3B82F6" />
-              <stop offset="45%" stopColor="#38BDF8" />
-              <stop offset="100%" stopColor="#D4AF62" />
+            <linearGradient id={`${uid}-ox`} x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#00F0FF" />
+              <stop offset="38%" stopColor="#60A5FA" />
+              <stop offset="72%" stopColor="#C084FC" />
+              <stop offset="100%" stopColor="#FF3B9A" />
             </linearGradient>
             <linearGradient id={`${uid}-bg`} x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#0E131D" />
-              <stop offset="55%" stopColor="#141C2B" />
-              <stop offset="100%" stopColor="#0B0F19" />
+              <stop offset="0%" stopColor="#0B1124" />
+              <stop offset="55%" stopColor="#141E3D" />
+              <stop offset="100%" stopColor="#080D1C" />
             </linearGradient>
           </defs>
           <rect
@@ -103,48 +110,51 @@ function RoyalCrownLogo({ size = 'md', animated = false }) {
             height="59"
             rx="16"
             fill={`url(#${uid}-bg)`}
-            stroke={`url(#${uid}-crown)`}
-            strokeWidth="2.4"
+            stroke={`url(#${uid}-ox)`}
+            strokeWidth="2.6"
+          />
+          <polygon
+            points="32,10 50,20 50,44 32,54 14,44 14,20"
+            fill="none"
+            stroke={`url(#${uid}-ox)`}
+            strokeWidth="1.6"
+            strokeOpacity="0.65"
           />
           <path
-            d="M15 35L19 20L27 28L32 15L37 28L45 20L49 35H15Z"
-            fill={`url(#${uid}-crown)`}
+            d="M21 21 L43 43 M43 21 L21 43"
+            stroke={`url(#${uid}-ox)`}
+            strokeWidth="5.2"
+            strokeLinecap="round"
             className={animated ? 'csm-crown-reveal' : ''}
           />
-          <rect x="16" y="38" width="32" height="3.2" rx="1.6" fill={`url(#${uid}-crown)`} />
-          <circle cx="32" cy="12" r="2.2" fill="#D4AF62" />
-          <circle cx="18" cy="17.5" r="1.8" fill="#38BDF8" />
-          <circle cx="46" cy="17.5" r="1.8" fill="#3B82F6" />
-          <text
-            x="32"
-            y="53"
-            textAnchor="middle"
-            fill="#F8FAFC"
-            fontSize="11"
-            fontWeight="800"
-            letterSpacing="1.6"
-            fontFamily="'Plus Jakarta Sans',system-ui,sans-serif"
-          >
-            CSM
-          </text>
+          <circle cx="32" cy="32" r="4.4" fill="#00F0FF" />
+          <circle cx="32" cy="10" r="2.2" fill="#FFD166" />
+          <circle cx="50" cy="20" r="1.9" fill="#FF3B9A" />
+          <circle cx="14" cy="44" r="1.9" fill="#00F5A0" />
         </svg>
       </div>
       <div className="flex flex-col leading-none">
-        <div className={`font-display font-extrabold tracking-[0.18em] flex items-center ${dims.csm}`}>
-          {['C', 'S', 'M'].map((letter, idx) => (
+        <div className={`font-display font-extrabold tracking-[0.14em] flex items-center ${dims.brand}`}>
+          {'ORIGIN'.split('').map((letter, idx) => (
             <span
               key={idx}
-              className={`csm-rgb-text inline-block ${animated ? 'csm-letter-spring' : ''}`}
-              style={animated ? { animationDelay: `${idx * 100}ms` } : undefined}
+              className={`text-[var(--text-primary)] inline-block ${animated ? 'csm-letter-spring' : ''}`}
+              style={animated ? { animationDelay: `${idx * 55}ms` } : undefined}
             >
               {letter}
             </span>
           ))}
+          <span
+            className={`csm-rgb-text inline-block ml-0.5 font-black ${animated ? 'csm-letter-spring' : ''}`}
+            style={animated ? { animationDelay: '360ms' } : undefined}
+          >
+            X
+          </span>
         </div>
         <span
-          className={`${dims.kings} font-bold tracking-[0.42em] text-[var(--accent-text)] mt-1 uppercase`}
+          className={`${dims.sub} font-mono font-bold tracking-[0.34em] text-[#00F0FF] mt-1 uppercase`}
         >
-          KINGS
+          AI FORENSICS
         </span>
       </div>
     </div>
@@ -154,56 +164,51 @@ function RoyalCrownLogo({ size = 'md', animated = false }) {
 function ShieldEmblemLogo({ className = 'w-14 h-16' }) {
   const uid = useId().replace(/:/g, '');
   return (
-    <svg viewBox="0 0 100 108" className={className} aria-label="CSM KINGS Shield Emblem">
+    <svg viewBox="0 0 100 108" className={className} aria-label="OriginX Shield Emblem">
       <defs>
         <linearGradient id={`${uid}-fill`} x1="10" y1="6" x2="90" y2="102" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#0E131D" />
-          <stop offset="55%" stopColor="#161E2E" />
-          <stop offset="100%" stopColor="#0A0E17" />
+          <stop offset="0%" stopColor="#0B1228" />
+          <stop offset="55%" stopColor="#162145" />
+          <stop offset="100%" stopColor="#080D1E" />
         </linearGradient>
         <linearGradient id={`${uid}-trim`} x1="0" y1="0" x2="100" y2="108" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#3B82F6" />
-          <stop offset="45%" stopColor="#38BDF8" />
-          <stop offset="100%" stopColor="#D4AF62" />
+          <stop offset="0%" stopColor="#00F0FF" />
+          <stop offset="38%" stopColor="#60A5FA" />
+          <stop offset="72%" stopColor="#C084FC" />
+          <stop offset="100%" stopColor="#FF3B9A" />
         </linearGradient>
       </defs>
       <path
         d="M50 6 L90 22 V54 C90 79 71 95 50 103 C29 95 10 79 10 54 V22 Z"
         fill={`url(#${uid}-fill)`}
         stroke={`url(#${uid}-trim)`}
-        strokeWidth="3.2"
+        strokeWidth="3.4"
       />
-      <path d="M31 44 L35 29 L44 37 L50 24 L56 37 L65 29 L69 44 Z" fill={`url(#${uid}-trim)`} />
+      <path
+        d="M34 30 L66 62 M66 30 L34 62"
+        stroke={`url(#${uid}-trim)`}
+        strokeWidth="6.5"
+        strokeLinecap="round"
+      />
+      <circle cx="50" cy="46" r="5.5" fill="#00F0FF" />
       <text
         x="50"
-        y="68"
+        y="84"
         textAnchor="middle"
-        fill="#F8FAFC"
-        fontSize="21"
+        fill="#F8FBFF"
+        fontSize="12"
         fontWeight="800"
-        letterSpacing="2"
+        letterSpacing="2.6"
         fontFamily="'Plus Jakarta Sans',system-ui,sans-serif"
       >
-        CSM
-      </text>
-      <text
-        x="50"
-        y="83"
-        textAnchor="middle"
-        fill="#E2C785"
-        fontSize="9"
-        fontWeight="700"
-        letterSpacing="3.4"
-        fontFamily="system-ui,sans-serif"
-      >
-        KINGS
+        ORIGINX
       </text>
     </svg>
   );
 }
 
 // ============================================================================
-// CINEMATIC INTRO SPLASH SCREEN
+// CINEMATIC ORIGINX INTRO SPLASH SCREEN
 // ============================================================================
 
 function SplashLoader({ onFinish }) {
@@ -219,7 +224,7 @@ function SplashLoader({ onFinish }) {
 
   useEffect(() => {
     const start = Date.now();
-    const duration = 2000;
+    const duration = 2200;
     const timer = setInterval(() => {
       const elapsed = Date.now() - start;
       const pct = Math.min(100, Math.round((elapsed / duration) * 100));
@@ -227,132 +232,169 @@ function SplashLoader({ onFinish }) {
       if (pct >= 100) {
         clearInterval(timer);
         setExiting(true);
-        setTimeout(onFinish, 380);
+        setTimeout(onFinish, 400);
       }
-    }, 30);
+    }, 28);
     return () => clearInterval(timer);
   }, [onFinish]);
 
+  const particles = [
+    { left: 10, color: '#00F0FF', delay: '0s', size: 'w-2 h-2' },
+    { left: 22, color: '#A855F7', delay: '0.35s', size: 'w-2.5 h-2.5' },
+    { left: 36, color: '#FF3B9A', delay: '0.7s', size: 'w-2 h-2' },
+    { left: 50, color: '#00F5A0', delay: '0.2s', size: 'w-1.5 h-1.5' },
+    { left: 64, color: '#FFD166', delay: '0.55s', size: 'w-2.5 h-2.5' },
+    { left: 78, color: '#00F0FF', delay: '0.9s', size: 'w-2 h-2' },
+    { left: 90, color: '#C084FC', delay: '0.45s', size: 'w-2 h-2' },
+  ];
+
   return (
     <div
-      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#090C12] overflow-hidden transition-opacity duration-300 ${
-        exiting ? 'opacity-0 pointer-events-none' : 'opacity-100'
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-[#040712] overflow-hidden transition-all duration-300 ${
+        exiting ? 'opacity-0 scale-105 pointer-events-none' : 'opacity-100 scale-100'
       }`}
     >
       <div
-        className="csm-aurora-pulse absolute top-1/2 left-1/2 w-[520px] h-[520px] rounded-full pointer-events-none"
+        className="absolute inset-0 opacity-15 pointer-events-none"
+        style={{
+          backgroundImage:
+            'linear-gradient(to right, rgba(0,240,255,0.28) 1px, transparent 1px), linear-gradient(to bottom, rgba(168,85,247,0.28) 1px, transparent 1px)',
+          backgroundSize: '40px 40px',
+          maskImage: 'radial-gradient(circle at center, black 28%, transparent 78%)',
+          WebkitMaskImage: 'radial-gradient(circle at center, black 28%, transparent 78%)',
+        }}
+      />
+
+      <div
+        className="csm-aurora-pulse absolute top-1/2 left-1/2 w-[620px] h-[620px] rounded-full pointer-events-none"
         style={{
           background:
-            'radial-gradient(circle, rgba(59,130,246,0.22) 0%, rgba(212,175,98,0.12) 45%, rgba(9,12,18,0) 72%)',
+            'radial-gradient(circle, rgba(0,240,255,0.26) 0%, rgba(168,85,247,0.22) 34%, rgba(255,59,154,0.14) 58%, rgba(4,7,18,0) 76%)',
         }}
       />
 
       <div className="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-        {[12, 26, 42, 58, 74, 88].map((leftPct, idx) => (
+        {particles.map((p, idx) => (
           <span
-            key={leftPct}
-            className="csm-bokeh-rise absolute bottom-8 w-2 h-2 rounded-full"
+            key={idx}
+            className={`csm-bokeh-rise absolute bottom-8 ${p.size} rounded-full`}
             style={{
-              left: `${leftPct}%`,
-              backgroundColor: idx % 2 === 0 ? '#38BDF8' : '#D4AF62',
-              animationDelay: `${idx * 0.45}s`,
+              left: `${p.left}%`,
+              backgroundColor: p.color,
+              boxShadow: `0 0 14px ${p.color}`,
+              animationDelay: p.delay,
             }}
           />
         ))}
       </div>
 
-      <div className="relative z-10 flex flex-col items-center px-5 sm:px-6 text-center max-w-lg w-full">
-        <div className="relative w-40 h-40 sm:w-52 sm:h-52 flex items-center justify-center mb-5 sm:mb-6">
-          <div className="csm-spin-slow absolute inset-0 rounded-full border border-dashed border-[#38BDF8]/45">
-            <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#D4AF62] shadow-[0_0_14px_#D4AF62]" />
-            <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-[#10B981] shadow-[0_0_14px_#10B981]" />
+      <div className="relative z-10 flex flex-col items-center px-5 sm:px-6 text-center max-w-xl w-full">
+        <div className="relative w-44 h-44 sm:w-56 sm:h-56 flex items-center justify-center mb-6">
+          <span className="absolute inset-3 rounded-full border border-[#00F0FF]/45 csm-sonar-ping" />
+          <div
+            className="absolute inset-3 rounded-full csm-radar-sweep opacity-35"
+            style={{
+              background:
+                'conic-gradient(from 0deg, transparent 0deg, transparent 250deg, rgba(0,240,255,0.9) 360deg)',
+            }}
+          />
+          <div className="csm-spin-slow absolute inset-0 rounded-full border border-dashed border-[#00F0FF]/60">
+            <span className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#00F0FF] shadow-[0_0_16px_#00F0FF]" />
+            <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-[#FF3B9A] shadow-[0_0_16px_#FF3B9A]" />
           </div>
-          <div className="csm-spin-rev absolute inset-3.5 sm:inset-4 rounded-full border-2 border-transparent border-t-[#3B82F6] border-r-[#D4AF62] border-b-[#38BDF8]">
-            <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-[#38BDF8] shadow-[0_0_12px_#38BDF8]" />
+          <div className="csm-spin-rev absolute inset-3.5 sm:inset-4 rounded-full border-2 border-transparent border-t-[#00F0FF] border-r-[#C084FC] border-b-[#FF3B9A] border-l-[#00F5A0]">
+            <span className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#FFD166] shadow-[0_0_14px_#FFD166]" />
+            <span className="absolute top-1/2 -left-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#00F5A0] shadow-[0_0_14px_#00F5A0]" />
           </div>
 
           <svg
             viewBox="0 0 240 240"
-            className="w-28 h-28 sm:w-36 sm:h-36 relative z-10 drop-shadow-[0_0_24px_rgba(59,130,246,0.35)]"
+            className="w-28 h-28 sm:w-36 sm:h-36 relative z-10 drop-shadow-[0_0_32px_rgba(0,240,255,0.45)]"
           >
             <defs>
-              <linearGradient id="splash-shield-fill" x1="40" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#121724" stopOpacity="0.96" />
-                <stop offset="55%" stopColor="#181F30" stopOpacity="0.94" />
-                <stop offset="100%" stopColor="#0E121C" stopOpacity="0.98" />
+              <linearGradient id="splash-ox-fill" x1="20" y1="20" x2="220" y2="220" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#0D1630" stopOpacity="0.96" />
+                <stop offset="55%" stopColor="#17244A" stopOpacity="0.95" />
+                <stop offset="100%" stopColor="#090F22" stopOpacity="0.98" />
               </linearGradient>
-              <linearGradient id="splash-rgb-stroke" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#3B82F6" />
-                <stop offset="40%" stopColor="#38BDF8" />
-                <stop offset="75%" stopColor="#D4AF62" />
-                <stop offset="100%" stopColor="#6366F1" />
+              <linearGradient id="splash-ox-stroke" x1="0" y1="0" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#00F0FF" />
+                <stop offset="35%" stopColor="#60A5FA" />
+                <stop offset="68%" stopColor="#C084FC" />
+                <stop offset="100%" stopColor="#FF3B9A" />
               </linearGradient>
             </defs>
-            <path
-              d="M120 18 L206 52 V124 C206 174 166 208 120 224 C74 208 34 174 34 124 V52 Z"
-              fill="url(#splash-shield-fill)"
-              stroke="url(#splash-rgb-stroke)"
-              strokeWidth="4.5"
+            <polygon
+              points="120,14 210,66 210,174 120,226 30,174 30,66"
+              fill="url(#splash-ox-fill)"
+              stroke="url(#splash-ox-stroke)"
+              strokeWidth="5"
               className="csm-stroke-draw"
             />
+            <polygon
+              points="120,34 192,76 192,164 120,206 48,164 48,76"
+              fill="none"
+              stroke="#00F0FF"
+              strokeWidth="1.5"
+              strokeOpacity="0.45"
+            />
             <path
-              d="M74 114 L84 74 L106 94 L120 62 L134 94 L156 74 L166 114 Z"
-              fill="url(#splash-rgb-stroke)"
+              d="M82 82 L158 158 M158 82 L82 158"
+              stroke="url(#splash-ox-stroke)"
+              strokeWidth="15"
+              strokeLinecap="round"
               className="csm-crown-reveal"
             />
-            <rect x="78" y="122" width="84" height="6" rx="3" fill="url(#splash-rgb-stroke)" />
-            <circle cx="120" cy="52" r="5" fill="#D4AF62" />
-            <circle cx="82" cy="65" r="4" fill="#38BDF8" />
-            <circle cx="158" cy="65" r="4" fill="#3B82F6" />
-            <text
-              x="120"
-              y="168"
-              textAnchor="middle"
-              fill="#F8FAFC"
-              fontSize="38"
-              fontWeight="800"
-              letterSpacing="5"
-              fontFamily="'Plus Jakarta Sans',system-ui,sans-serif"
-            >
-              CSM
-            </text>
+            <circle cx="120" cy="120" r="14" fill="#00F0FF" className="animate-pulse" />
+            <circle cx="120" cy="120" r="6" fill="#FFFFFF" />
+            <circle cx="120" cy="34" r="4.5" fill="#FFD166" />
+            <circle cx="192" cy="164" r="4.5" fill="#FF3B9A" />
+            <circle cx="48" cy="164" r="4.5" fill="#00F5A0" />
           </svg>
         </div>
 
-        <div className="font-display flex items-center justify-center gap-1.5 sm:gap-3 text-3xl sm:text-5xl font-extrabold tracking-[0.18em] sm:tracking-[0.22em]">
-          {['C', 'S', 'M'].map((char, idx) => (
+        <div className="flex flex-col items-center gap-2.5">
+          <div className="font-display flex flex-wrap items-baseline justify-center gap-2.5 sm:gap-3">
+            <div className="flex items-center text-4xl sm:text-6xl font-black tracking-[0.14em]">
+              {'ORIGIN'.split('').map((char, idx) => (
+                <span
+                  key={`${char}-${idx}`}
+                  className="csm-letter-spring text-[#F8FBFF] inline-block drop-shadow-[0_0_16px_rgba(96,165,250,0.4)]"
+                  style={{ animationDelay: `${160 + idx * 75}ms` }}
+                >
+                  {char}
+                </span>
+              ))}
+              <span
+                className="csm-letter-spring csm-rgb-text inline-block ml-1 drop-shadow-[0_0_24px_rgba(0,240,255,0.65)]"
+                style={{ animationDelay: '640ms' }}
+              >
+                X
+              </span>
+            </div>
+
             <span
-              key={char}
-              className="csm-letter-spring csm-rgb-text inline-block"
-              style={{ animationDelay: `${220 + idx * 120}ms` }}
+              className="csm-letter-spring inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] sm:text-xs font-mono font-bold tracking-[0.22em] uppercase text-[#E2E8F0] bg-white/8 border border-[#00F0FF]/35 shadow-[0_0_18px_rgba(168,85,247,0.3)]"
+              style={{ animationDelay: '780ms' }}
             >
-              {char}
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00F0FF] shadow-[0_0_8px_#00F0FF]" />
+              CSM Kings
             </span>
-          ))}
-          <span className="w-1.5 sm:w-2" />
-          {'KINGS'.split('').map((char, idx) => (
-            <span
-              key={`${char}-${idx}`}
-              className="csm-letter-spring text-[#F8FAFC] inline-block"
-              style={{ animationDelay: `${580 + idx * 70}ms` }}
-            >
-              {char}
-            </span>
-          ))}
+          </div>
+
+          <p className="text-[11px] sm:text-sm font-mono tracking-[0.26em] sm:tracking-[0.34em] uppercase text-[#FFD166]">
+            TRUTH BEHIND EVERY PIXEL.
+          </p>
         </div>
 
-        <p className="mt-3 text-[11px] sm:text-sm font-mono tracking-[0.24em] sm:tracking-[0.34em] uppercase text-[#E2C785]">
-          TRUTH BEHIND EVERY PIXEL.
-        </p>
-
         <div className="w-full max-w-xs sm:max-w-sm mt-7">
-          <div className="flex justify-between text-[11px] font-mono tracking-widest text-[#94A3B8] mb-2">
-            <span>INITIALIZING CSM KINGS</span>
-            <span className="text-[#E2C785] font-bold">{progress}%</span>
+          <div className="flex justify-between text-[11px] font-mono tracking-widest text-[#B6C4E0] mb-2">
+            <span>INITIALIZING ORIGINX ENGINE</span>
+            <span className="text-[#00F0FF] font-bold">{progress}%</span>
           </div>
-          <div className="w-full h-2 rounded-full bg-[#161B28] overflow-hidden border border-white/15 p-[1px]">
+          <div className="w-full h-2.5 rounded-full bg-[#0F172A] overflow-hidden border border-[#00F0FF]/25 p-[1.5px]">
             <div
-              className="h-full rounded-full csm-rgb-bg transition-all duration-75 shadow-[0_0_16px_rgba(56,189,248,0.45)]"
+              className="h-full rounded-full csm-rgb-bg transition-all duration-75 shadow-[0_0_18px_rgba(0,240,255,0.65)]"
               style={{ width: `${progress}%` }}
             />
           </div>
@@ -361,7 +403,7 @@ function SplashLoader({ onFinish }) {
         <button
           type="button"
           onClick={handleSkip}
-          className="mt-7 px-5 py-2.5 rounded-full text-xs font-mono tracking-widest uppercase border border-white/15 text-[#CBD5E1] hover:text-[#FFFFFF] hover:bg-white/10 transition-all"
+          className="mt-7 px-5 py-2.5 rounded-full text-xs font-mono tracking-widest uppercase border border-[#00F0FF]/30 text-[#E2E8F0] hover:text-[#FFFFFF] hover:border-[#FF3B9A]/60 hover:bg-white/10 transition-all"
         >
           Skip Intro
         </button>
@@ -458,8 +500,8 @@ function ForensicScanOverlay({
 }) {
   const paletteMap = {
     image: {
-      accent: '#22D3EE',
-      secondary: '#3B82F6',
+      accent: '#00F0FF',
+      secondary: '#60A5FA',
       glow: 'rgba(34, 211, 238, 0.42)',
       curtain: 'linear-gradient(180deg, rgba(34,211,238,0) 0%, rgba(34,211,238,0.28) 88%, rgba(56,189,248,0.95) 100%)',
       tag: 'PIXEL MATRIX HUD',
@@ -467,8 +509,8 @@ function ForensicScanOverlay({
       Icon: ImageIcon,
     },
     video: {
-      accent: '#A78BFA',
-      secondary: '#6366F1',
+      accent: '#E879F9',
+      secondary: '#A855F7',
       glow: 'rgba(139, 92, 246, 0.45)',
       curtain: 'linear-gradient(180deg, rgba(139,92,246,0) 0%, rgba(139,92,246,0.28) 88%, rgba(167,139,250,0.95) 100%)',
       tag: 'TEMPORAL FRAME HUD',
@@ -476,8 +518,8 @@ function ForensicScanOverlay({
       Icon: Video,
     },
     audio: {
-      accent: '#34D399',
-      secondary: '#06B6D4',
+      accent: '#00F5A0',
+      secondary: '#00F0FF',
       glow: 'rgba(16, 185, 129, 0.45)',
       curtain: 'linear-gradient(180deg, rgba(16,185,129,0) 0%, rgba(16,185,129,0.28) 88%, rgba(52,211,153,0.95) 100%)',
       tag: 'SPECTRAL VOCODER HUD',
@@ -485,12 +527,12 @@ function ForensicScanOverlay({
       Icon: AudioWaveform,
     },
     text: {
-      accent: '#F5C76B',
-      secondary: '#38BDF8',
+      accent: '#FFD166',
+      secondary: '#FF3B9A',
       glow: 'rgba(245, 199, 107, 0.42)',
       curtain: 'linear-gradient(180deg, rgba(245,199,107,0) 0%, rgba(245,199,107,0.24) 88%, rgba(245,199,107,0.95) 100%)',
-      tag: 'STYLOMETRIC ENGINE HUD',
-      metricLabel: 'BURSTINESS INDEX',
+      tag: 'NLP TRANSFORMER HUD',
+      metricLabel: 'LOGIT ENTROPY',
       Icon: FileText,
     },
   };
@@ -612,7 +654,7 @@ function ForensicScanOverlay({
 
       <div className="relative z-20 space-y-1.5 max-w-2xl mx-auto w-full">
         <div className="flex items-center justify-between text-[10px] sm:text-[11px] font-mono">
-          <span className="text-[#CBD5E1] uppercase tracking-widest">CSM KINGS // ACTIVE DEEP SCAN</span>
+          <span className="text-[#CBD5E1] uppercase tracking-widest">ORIGINX // ACTIVE DEEP SCAN</span>
           <span className="font-bold" style={{ color: cfg.accent }}>
             {progress}% COMPLETE
           </span>
@@ -632,7 +674,7 @@ function ForensicScanOverlay({
 }
 
 // ============================================================================
-// REUSABLE UI COMPONENTS: THEME SWITCHER, CIRCULAR CHART, RESULTS DASHBOARD
+// REUSABLE UI COMPONENTS
 // ============================================================================
 
 function TeamAvatarBadge({ member, size = 'md' }) {
@@ -780,9 +822,10 @@ function CircularLikelihoodChart({ aiLikelihood, size = 168 }) {
       <svg viewBox="0 0 160 160" className="w-full h-full -rotate-90">
         <defs>
           <linearGradient id={`${uid}-ai`} x1="0" y1="0" x2="160" y2="160" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stopColor="#2563EB" />
-            <stop offset="50%" stopColor="#38BDF8" />
-            <stop offset="100%" stopColor="#D4AF62" />
+            <stop offset="0%" stopColor="#00F0FF" />
+            <stop offset="45%" stopColor="#A855F7" />
+            <stop offset="80%" stopColor="#FF3B9A" />
+            <stop offset="100%" stopColor="#FFD166" />
           </linearGradient>
         </defs>
         <circle cx="80" cy="80" r={radius} fill="none" stroke="rgba(16, 185, 129, 0.25)" strokeWidth="13" />
@@ -840,7 +883,7 @@ function ResultsDashboard({ result, previewUrl = '', onScanAgain, themeMode, sho
         </span>
       </div>
 
-      {/* WATERMARK DETECTION BANNER */}
+      {/* WATERMARK & PROVENANCE DETECTION BANNER */}
       <div
         className={`rounded-2xl p-4 border flex flex-wrap items-center justify-between gap-3 ${
           wm.detected
@@ -896,7 +939,7 @@ function ResultsDashboard({ result, previewUrl = '', onScanAgain, themeMode, sho
               </div>
               <div className="w-full h-2 rounded-full bg-[var(--bg-card)] overflow-hidden mt-3">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#2563EB] via-[#38BDF8] to-[#D4AF62]"
+                  className="h-full rounded-full bg-gradient-to-r from-[#00F0FF] via-[#A855F7] to-[#FF3B9A]"
                   style={{ width: `${result.aiLikelihood}%` }}
                 />
               </div>
@@ -911,7 +954,7 @@ function ResultsDashboard({ result, previewUrl = '', onScanAgain, themeMode, sho
               </div>
               <div className="w-full h-2 rounded-full bg-[var(--bg-card)] overflow-hidden mt-3">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#059669] to-[#14B8A6]"
+                  className="h-full rounded-full bg-gradient-to-r from-[#00D68F] to-[#00F0FF]"
                   style={{ width: `${result.humanLikelihood}%` }}
                 />
               </div>
@@ -1018,7 +1061,7 @@ function HomePage({ navigate }) {
     {
       ...MODALITY_META.image,
       icon: ImageIcon,
-      desc: 'Inspect JPG, PNG & WEBP visuals through pixel-level coherence & watermark checks.',
+      desc: 'Inspect JPG, PNG & WEBP visuals through pixel-level coherence & C2PA watermark checks.',
     },
     {
       ...MODALITY_META.video,
@@ -1033,7 +1076,7 @@ function HomePage({ navigate }) {
     {
       ...MODALITY_META.text,
       icon: FileText,
-      desc: 'Analyse essays, articles & snippets with Lens paper OCR and sentence-level highlighting.',
+      desc: 'Analyse essays, articles & snippets with Scan Text Here document OCR and NLP Transformer scoring.',
     },
   ];
 
@@ -1045,7 +1088,7 @@ function HomePage({ navigate }) {
       accent: '#38BDF8',
       gradient: 'from-[#2563EB] via-[#3B82F6] to-[#38BDF8]',
       summary:
-        'A dedicated two-column photo studio featuring an interactive pixel-grid viewport, live resolution & aspect-ratio metadata inspector, and neural + watermark verification.',
+        'A dedicated two-column photo studio featuring an interactive pixel-grid viewport, live resolution & aspect-ratio metadata inspector, and C2PA + neural verification.',
       panels: [
         { label: 'Viewport Engine', value: 'Pixel Matrix & Grid Overlay' },
         { label: 'Metadata Parser', value: 'Resolution, Format & C2PA Check' },
@@ -1079,21 +1122,21 @@ function HomePage({ navigate }) {
       panels: [
         { label: 'Waveform Deck', value: 'Interactive Play / Pause Scrubber' },
         { label: 'Spectrum Bands', value: 'Low, Vocal Mid & Upper Harmonics' },
-        { label: 'Voice Forensics', value: 'Wav2Vec 2.0 + Watermark Audit' },
+        { label: 'Voice Forensics', value: 'Wav2Vec 2.0 + AudioSeal Audit' },
       ],
       cta: 'Launch Audio Studio',
     },
     text: {
-      title: 'Text & Stylometric Workbench Layout',
+      title: 'Text & NLP Transformer Workbench',
       badge: 'EDITORIAL ANALYSIS WORKSPACE',
       route: '/text-detector',
       accent: '#F5C76B',
       gradient: 'from-[#B48A3B] via-[#D4AF62] to-[#E8CD8A]',
       summary:
-        'A focused editorial workbench combining a full-height document editor, Google Lens-style paper OCR scanner, and a live stylometric metrics sidebar.',
+        'A focused editorial workbench combining a full-height document editor, Scan Text Here camera/photo OCR scanner, and an attached RoBERTa NLP Transformer classifier.',
       panels: [
-        { label: 'Lens Paper OCR', value: 'Camera & Photo Text Auto-Paste' },
-        { label: 'Live Telemetry', value: 'Words, Sentences & Reading Time' },
+        { label: 'Scan Text Here', value: 'Camera & Photo Text Auto-Paste' },
+        { label: 'NLP Transformer', value: 'Sliding-Window Neural Classifier' },
         { label: 'Deep Breakdown', value: 'Sentence-Level Pattern Highlights' },
       ],
       cta: 'Launch Text Studio',
@@ -1110,7 +1153,7 @@ function HomePage({ navigate }) {
           <ScrollReveal variant="fade-up" className="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-mono tracking-widest uppercase border border-[var(--border)] bg-[var(--bg-card)] text-[var(--accent-text)]">
               <Crown className="w-3.5 h-3.5 text-[#D4AF62] shrink-0" />
-              <span>CSM KINGS • AI Content Detection Platform</span>
+              <span>OriginX • AI Content Detection Platform</span>
             </div>
 
             <h1 className="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-[var(--text-primary)]">
@@ -1123,7 +1166,7 @@ function HomePage({ navigate }) {
 
             <p className="text-sm sm:text-lg text-[var(--text-secondary)] max-w-2xl mx-auto lg:mx-0 leading-relaxed">
               Our aim is to detect AI-generated content from across the internet. With{' '}
-              <strong className="text-[var(--text-primary)]">CSM KINGS</strong>, inspect online
+              <strong className="text-[var(--text-primary)]">OriginX</strong>, inspect online
               images, videos, audio, and text to uncover synthetic media and protect digital truth.
             </p>
 
@@ -1149,10 +1192,10 @@ function HomePage({ navigate }) {
                   backgroundSize: '28px 28px',
                 }}
               />
-              <span className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-[#22D3EE]/80 rounded-tl-md pointer-events-none" />
-              <span className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-[#F5C76B]/80 rounded-tr-md pointer-events-none" />
-              <span className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-[#8B5CF6]/80 rounded-bl-md pointer-events-none" />
-              <span className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-[#10B981]/80 rounded-br-md pointer-events-none" />
+              <span className="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-[#00F0FF] rounded-tl-md pointer-events-none" />
+              <span className="absolute top-3 right-3 w-5 h-5 border-t-2 border-r-2 border-[#FFD166] rounded-tr-md pointer-events-none" />
+              <span className="absolute bottom-3 left-3 w-5 h-5 border-b-2 border-l-2 border-[#FF3B9A] rounded-bl-md pointer-events-none" />
+              <span className="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-[#00F5A0] rounded-br-md pointer-events-none" />
 
               <div
                 className="absolute inset-x-0 h-14 csm-laser-curtain z-20 pointer-events-none opacity-85"
@@ -1189,7 +1232,7 @@ function HomePage({ navigate }) {
                 <button
                   type="button"
                   onClick={() => navigate('/image-detector')}
-                  className="absolute -top-3 left-1/2 -translate-x-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#2563EB] to-[#22D3EE] text-[#FFFFFF] flex items-center justify-center shadow-[0_0_18px_rgba(34,211,238,0.5)] hover:scale-110 transition-transform"
+                  className="absolute -top-3 left-1/2 -translate-x-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#00B4FF] to-[#00F0FF] text-[#FFFFFF] flex items-center justify-center shadow-[0_0_18px_rgba(34,211,238,0.5)] hover:scale-110 transition-transform"
                   title="AI Image Detector"
                 >
                   <ImageIcon className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -1197,7 +1240,7 @@ function HomePage({ navigate }) {
                 <button
                   type="button"
                   onClick={() => navigate('/video-detector')}
-                  className="absolute top-1/2 -right-3 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#6366F1] to-[#A855F7] text-[#FFFFFF] flex items-center justify-center shadow-[0_0_18px_rgba(168,85,247,0.5)] hover:scale-110 transition-transform"
+                  className="absolute top-1/2 -right-3 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#A855F7] to-[#FF3B9A] text-[#FFFFFF] flex items-center justify-center shadow-[0_0_18px_rgba(168,85,247,0.5)] hover:scale-110 transition-transform"
                   title="AI Video Detector"
                 >
                   <Video className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -1205,7 +1248,7 @@ function HomePage({ navigate }) {
                 <button
                   type="button"
                   onClick={() => navigate('/audio-detector')}
-                  className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#059669] to-[#34D399] text-[#FFFFFF] flex items-center justify-center shadow-[0_0_18px_rgba(16,185,129,0.5)] hover:scale-110 transition-transform"
+                  className="absolute -bottom-3 left-1/2 -translate-x-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#00C985] to-[#00F5A0] text-[#FFFFFF] flex items-center justify-center shadow-[0_0_18px_rgba(16,185,129,0.5)] hover:scale-110 transition-transform"
                   title="AI Audio Detector"
                 >
                   <AudioWaveform className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -1213,7 +1256,7 @@ function HomePage({ navigate }) {
                 <button
                   type="button"
                   onClick={() => navigate('/text-detector')}
-                  className="absolute top-1/2 -left-3 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#D97706] to-[#F5C76B] text-[#090C12] flex items-center justify-center shadow-[0_0_18px_rgba(245,199,107,0.5)] hover:scale-110 transition-transform"
+                  className="absolute top-1/2 -left-3 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-[#FF8A00] to-[#FFD166] text-[#090C12] flex items-center justify-center shadow-[0_0_18px_rgba(245,199,107,0.5)] hover:scale-110 transition-transform"
                   title="AI Text Detector"
                 >
                   <FileText className="w-4 h-4 sm:w-5 sm:h-5" />
@@ -1389,7 +1432,7 @@ function HomePage({ navigate }) {
               Hackathon Creators
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
-              MEET THE MINDS BEHIND CSM KINGS
+              MEET THE MINDS BEHIND ORIGINX
             </h2>
           </ScrollReveal>
 
@@ -1444,14 +1487,14 @@ function DetectionStudioPage({ navigate, themeMode }) {
       sectionLabel: 'SECTION 01 • PHOTO / IMAGE LAYOUT',
       icon: ImageIcon,
       description:
-        'Analyse uploaded photos and digital graphics inside a segregated pixel-forensics studio with live resolution parsing, watermark verification, and ConvNeXt neural artifact inspection.',
+        'Analyse uploaded photos and digital graphics inside a segregated pixel-forensics studio with live resolution parsing, C2PA watermark verification, and ConvNeXt neural artifact inspection.',
       button: 'Analyse Photo',
       checks: [
         'C2PA & Invisible Watermark Check',
         'ConvNeXt Neural Diffusion Inspection',
         'Live Dimension & Aspect Ratio Parsing',
       ],
-      schematicTags: ['PHOTO VIEWPORT', 'WATERMARK CHECK', 'NEURAL API'],
+      schematicTags: ['PHOTO VIEWPORT', 'C2PA WATERMARK', 'NEURAL API'],
     },
     {
       ...MODALITY_META.video,
@@ -1463,7 +1506,7 @@ function DetectionStudioPage({ navigate, themeMode }) {
       checks: [
         'Keyframe Timeline & Cadence Strip',
         'EfficientNet + BiLSTM Temporal Analysis',
-        'Video Watermark & Provenance Audit',
+        'Video C2PA & Provenance Audit',
       ],
       schematicTags: ['CINEMA PLAYER', 'KEYFRAME TIMELINE', 'NEURAL API'],
     },
@@ -1477,23 +1520,23 @@ function DetectionStudioPage({ navigate, themeMode }) {
       checks: [
         '3-Band Frequency Spectrum Analyzer',
         'Wav2Vec 2.0 Neural Vocoder Detection',
-        'Audio Spectral Watermark Verification',
+        'Audio AudioSeal & C2PA Verification',
       ],
       schematicTags: ['WAVEFORM DECK', '3-BAND SPECTRUM', 'NEURAL API'],
     },
     {
       ...MODALITY_META.text,
-      sectionLabel: 'SECTION 04 • TEXT / EDITORIAL LAYOUT',
+      sectionLabel: 'SECTION 04 • TEXT / NLP TRANSFORMER LAYOUT',
       icon: FileText,
       description:
-        'Evaluate articles, essays, and scanned paper documents inside a dual-pane editorial workbench with Google Lens OCR auto-paste and real-time stylometric telemetry.',
+        'Evaluate articles, essays, and scanned paper documents inside a dual-pane editorial workbench with Scan Text Here camera/photo OCR and attached RoBERTa NLP Transformer detection.',
       button: 'Analyse Text',
       checks: [
-        'Lens Paper OCR Camera & Photo Auto-Paste',
-        'Live Words, Sentences & Reading Time',
+        'Scan Text Here Camera & Photo Auto-Paste',
+        'Attached Hugging Face NLP Transformer Model',
         'Sentence-Level Highlighting Breakdown',
       ],
-      schematicTags: ['LENS PAPER OCR', 'DOCUMENT EDITOR', 'LIVE TELEMETRY'],
+      schematicTags: ['SCAN TEXT HERE', 'NLP TRANSFORMER', 'LIVE TELEMETRY'],
     },
   ];
 
@@ -1623,7 +1666,7 @@ function DetectionStudioPage({ navigate, themeMode }) {
 }
 
 // ============================================================================
-// PAGE 3: IMAGE / PHOTO DETECTOR (/image-detector) -> CONNECTED TO FASTAPI
+// PAGE 3: IMAGE / PHOTO DETECTOR (/image-detector)
 // ============================================================================
 
 function ImageDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
@@ -1681,7 +1724,7 @@ function ImageDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
     if (previewUrl && previewUrl.startsWith('blob:')) URL.revokeObjectURL(previewUrl);
     setPreviewUrl(dataUrl);
     const blob = await (await fetch(dataUrl)).blob();
-    const demoFile = new File([blob], 'csm_kings_demo_portrait.png', { type: 'image/png' });
+    const demoFile = new File([blob], 'originx_demo_portrait.png', { type: 'image/png' });
     setFile(demoFile);
     setImgMeta({ width: 640, height: 400 });
     setStatus('idle');
@@ -1729,7 +1772,7 @@ function ImageDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
       setResult(res);
       setStatus('result');
       onSaveScan(res);
-      addToast('Photo neural & watermark scan complete!', 'success');
+      addToast('Photo neural & C2PA watermark scan complete!', 'success');
     } catch (apiErr) {
       clearInterval(progressTimer);
       const fallbackRes = runSimulatedAnalysis({
@@ -1766,7 +1809,7 @@ function ImageDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
             AI Photo &amp; Image Detector
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1">
-            Connected to FastAPI Neural + Watermark Engine (JPG, JPEG, PNG, WEBP up to 15 MB).
+            Connected to FastAPI Neural + C2PA Watermark Engine (JPG, JPEG, PNG, WEBP up to 15 MB).
           </p>
         </div>
         <div className="flex flex-wrap gap-2 w-full sm:w-auto">
@@ -2012,7 +2055,7 @@ function ImageDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
 }
 
 // ============================================================================
-// PAGE 4: VIDEO DETECTOR (/video-detector) -> CONNECTED TO FASTAPI
+// PAGE 4: VIDEO DETECTOR (/video-detector)
 // ============================================================================
 
 function VideoDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
@@ -2066,7 +2109,7 @@ function VideoDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
     setError('');
     if (previewUrl && previewUrl.startsWith('blob:')) URL.revokeObjectURL(previewUrl);
     setPreviewUrl('');
-    setFile({ name: 'csm_kings_keynote_demo.mp4', size: 6241800 });
+    setFile({ name: 'originx_keynote_demo.mp4', size: 6241800 });
     setVideoMeta({ duration: 14.5, width: 1920, height: 1080 });
     setStatus('idle');
     setResult(null);
@@ -2112,7 +2155,7 @@ function VideoDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
       setResult(res);
       setStatus('result');
       onSaveScan(res);
-      addToast('Video neural & watermark scan complete!', 'success');
+      addToast('Video neural & C2PA watermark scan complete!', 'success');
     } catch (apiErr) {
       clearInterval(progressTimer);
       const fallbackRes = runSimulatedAnalysis({
@@ -2143,13 +2186,13 @@ function VideoDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Detection Studio
           </button>
           <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] flex items-center gap-3">
-            <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#4F46E5] to-[#818CF8] text-[#FFFFFF] inline-flex items-center justify-center shadow-lg shrink-0">
+            <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#8B5CF6] to-[#FF3B9A] text-[#FFFFFF] inline-flex items-center justify-center shadow-lg shrink-0">
               <Video className="w-5 h-5 sm:w-6 sm:h-6" />
             </span>
             AI Video Detector
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1">
-            Connected to FastAPI EfficientNet + BiLSTM Temporal &amp; Watermark Engine (MP4, WEBM, MOV).
+            Connected to FastAPI EfficientNet + BiLSTM Temporal &amp; C2PA Watermark Engine (MP4, WEBM, MOV).
           </p>
         </div>
         <button
@@ -2254,7 +2297,7 @@ function VideoDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
                       />
                     ) : (
                       <div className="p-8 sm:p-10 text-center space-y-2 text-[#F8FAFC]">
-                        <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-r from-[#4F46E5] to-[#818CF8] flex items-center justify-center shadow-lg">
+                        <div className="w-14 h-14 mx-auto rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#FF3B9A] flex items-center justify-center shadow-lg">
                           <Play className="w-6 h-6 text-[#FFFFFF] ml-0.5" />
                         </div>
                         <p className="font-mono text-xs text-[#E2C785]">
@@ -2401,7 +2444,7 @@ function VideoDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
 }
 
 // ============================================================================
-// PAGE 5: AUDIO DETECTOR (/audio-detector) -> CONNECTED TO FASTAPI
+// PAGE 5: AUDIO DETECTOR (/audio-detector)
 // ============================================================================
 
 function AudioDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
@@ -2419,7 +2462,7 @@ function AudioDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
   const audioRef = useRef(null);
 
   const stages = [
-    'Uploading audio & checking spectral watermark signatures...',
+    'Uploading audio & checking C2PA / AudioSeal watermark signatures...',
     'Resampling waveform to 16kHz for Wav2Vec 2.0...',
     'Inspecting harmonic-to-noise vocoder artifacts...',
     'Finalizing audio neural & watermark verdict...',
@@ -2457,9 +2500,9 @@ function AudioDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
   const handleLoadDemo = () => {
     setError('');
     if (audioUrl && audioUrl.startsWith('blob:')) URL.revokeObjectURL(audioUrl);
-    const { url, size, blob } = createDemoSampleWavUrl();
+    const { url, blob } = createDemoSampleWavUrl();
     setAudioUrl(url);
-    const demoFile = new File([blob], 'csm_kings_harmonic_voice_demo.wav', { type: 'audio/wav' });
+    const demoFile = new File([blob], 'originx_harmonic_voice_demo.wav', { type: 'audio/wav' });
     setFile(demoFile);
     setAudioDuration(2.0);
     setIsPlaying(false);
@@ -2522,7 +2565,7 @@ function AudioDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
       setResult(res);
       setStatus('result');
       onSaveScan(res);
-      addToast('Audio neural & watermark scan complete!', 'success');
+      addToast('Audio neural & C2PA watermark scan complete!', 'success');
     } catch (apiErr) {
       clearInterval(progressTimer);
       const fallbackRes = runSimulatedAnalysis({
@@ -2552,13 +2595,13 @@ function AudioDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Detection Studio
           </button>
           <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] flex items-center gap-3">
-            <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#059669] to-[#14B8A6] text-[#FFFFFF] inline-flex items-center justify-center shadow-lg shrink-0">
+            <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#00D68F] to-[#00F0FF] text-[#FFFFFF] inline-flex items-center justify-center shadow-lg shrink-0">
               <AudioWaveform className="w-5 h-5 sm:w-6 sm:h-6" />
             </span>
             AI Audio Detector
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1">
-            Connected to FastAPI Wav2Vec 2.0 + Audio Watermark Engine (MP3, WAV, OGG, M4A).
+            Connected to FastAPI Wav2Vec 2.0 + C2PA / AudioSeal Watermark Engine (MP3, WAV, OGG, M4A).
           </p>
         </div>
         <button
@@ -2803,7 +2846,7 @@ function AudioDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
               </div>
               <div className="space-y-2.5 text-xs">
                 {[
-                  { name: 'Audio Watermark Check', desc: 'Detects embedded spectral & ultrasonic markers.' },
+                  { name: 'AudioSeal & C2PA Check', desc: 'Detects embedded cryptographic & ultrasonic markers.' },
                   { name: 'Wav2Vec 2.0 Waveform Scan', desc: 'Identifies neural TTS vocoder phase artifacts.' },
                   { name: 'Upper-Band Phase Check', desc: 'Inspects high-frequency harmonic continuity.' },
                   { name: 'Room-Tone Floor', desc: 'Compares ambient silence against studio noise.' },
@@ -2828,7 +2871,7 @@ function AudioDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
 }
 
 // ============================================================================
-// PAGE 6: TEXT DETECTOR (/text-detector) + GOOGLE LENS PAPER SCANNER
+// PAGE 6: TEXT DETECTOR (/text-detector) — NLP TRANSFORMER + "SCAN TEXT HERE"
 // ============================================================================
 
 function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
@@ -2839,22 +2882,22 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
   const [stageIdx, setStageIdx] = useState(0);
   const [result, setResult] = useState(null);
 
-  const [lensOpen, setLensOpen] = useState(false);
+  const [scanModalOpen, setScanModalOpen] = useState(false);
   const [cameraActive, setCameraActive] = useState(false);
-  const [lensPreviewUrl, setLensPreviewUrl] = useState('');
+  const [scanPreviewUrl, setScanPreviewUrl] = useState('');
   const [ocrStatus, setOcrStatus] = useState('idle');
   const [ocrProgress, setOcrProgress] = useState(0);
   const [ocrStage, setOcrStage] = useState('');
 
   const videoRef = useRef(null);
   const streamRef = useRef(null);
-  const lensFileInputRef = useRef(null);
+  const scanFileInputRef = useRef(null);
 
   const stages = [
-    'Tokenizing sentences & measuring lexical diversity...',
-    'Computing perplexity & burstiness variance...',
-    'Highlighting stylometric sentence patterns...',
-    'Finalizing text detection score...',
+    'Tokenizing text & scanning for steganographic watermarks...',
+    'Running sliding-window RoBERTa NLP Transformer...',
+    'Evaluating stylometric burstiness & lexical diversity...',
+    'Finalizing NLP Transformer verdict...',
   ];
 
   const stopCamera = useCallback(() => {
@@ -2868,31 +2911,35 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
   useEffect(() => {
     return () => {
       stopCamera();
-      if (lensPreviewUrl && lensPreviewUrl.startsWith('blob:')) {
-        URL.revokeObjectURL(lensPreviewUrl);
+      if (scanPreviewUrl && scanPreviewUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(scanPreviewUrl);
       }
     };
-  }, [stopCamera, lensPreviewUrl]);
+  }, [stopCamera, scanPreviewUrl]);
 
-  const openLensModal = () => {
-    setLensOpen(true);
+  const openScanTextModal = () => {
+    setScanModalOpen(true);
     setOcrStatus('idle');
     setOcrProgress(0);
-    setLensPreviewUrl('');
+    setScanPreviewUrl('');
   };
 
-  const closeLensModal = () => {
+  const closeScanTextModal = () => {
     stopCamera();
-    setLensOpen(false);
+    setScanModalOpen(false);
     setOcrStatus('idle');
   };
 
   const startLiveCamera = async () => {
     try {
       stopCamera();
-      setLensPreviewUrl('');
+      setScanPreviewUrl('');
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: { ideal: 'environment' } },
+        video: {
+          facingMode: { ideal: 'environment' },
+          width: { ideal: 1920 },
+          height: { ideal: 1080 },
+        },
         audio: false,
       });
       streamRef.current = stream;
@@ -2906,20 +2953,45 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
   };
 
   const extractTextFromImage = async (imageSource) => {
+    setOcrStatus('extracting');
+    setOcrProgress(15);
+    setOcrStage('Enhancing document contrast & alignment...');
+
+    // 1. Try high-accuracy FastAPI Vision OCR endpoint first
+    try {
+      setOcrProgress(40);
+      setOcrStage('Running OriginX Vision OCR pipeline...');
+      const backendOcr = await scanTextFromImageWithBackend(imageSource);
+      const cleanBackendText = (backendOcr?.text || '').replace(/\n{3,}/g, '\n\n').trim();
+      if (cleanBackendText) {
+        setOcrProgress(100);
+        setText((prev) => (prev.trim() ? `${prev.trim()}\n\n${cleanBackendText}` : cleanBackendText));
+        setError('');
+        setStatus('idle');
+        setResult(null);
+        closeScanTextModal();
+        addToast(`Scanned text extracted via ${backendOcr.engine || 'OriginX Vision'}!`, 'success');
+        return;
+      }
+    } catch {
+      // Fall back to preprocessed local Tesseract.js OCR when backend is offline
+    }
+
+    // 2. High-DPI Preprocessed Browser Tesseract.js Fallback
     if (!window.Tesseract) {
+      setOcrStatus('idle');
       addToast('OCR engine is still loading. Please try again in a second.', 'error');
       return;
     }
 
-    setOcrStatus('extracting');
-    setOcrProgress(5);
-    setOcrStage('Initializing optical character recognition...');
-
     try {
-      const workerResult = await window.Tesseract.recognize(imageSource, 'eng', {
+      const enhancedImage = await preprocessImageForOCR(imageSource);
+      const workerResult = await window.Tesseract.recognize(enhancedImage, 'eng', {
+        tessedit_pageseg_mode: '3',
+        preserve_interword_spaces: '1',
         logger: (m) => {
           if (m.status === 'recognizing text') {
-            const pct = Math.max(10, Math.round((m.progress || 0) * 100));
+            const pct = Math.max(20, Math.round((m.progress || 0) * 100));
             setOcrProgress(pct);
             setOcrStage(`Reading document text (${pct}%)...`);
           } else if (m.status) {
@@ -2939,7 +3011,7 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
       setError('');
       setStatus('idle');
       setResult(null);
-      closeLensModal();
+      closeScanTextModal();
       addToast('Scanned text auto-pasted into editor!', 'success');
     } catch {
       setOcrStatus('idle');
@@ -2952,29 +3024,29 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
     if (!videoEl) return;
 
     const canvas = document.createElement('canvas');
-    canvas.width = videoEl.videoWidth || 1280;
-    canvas.height = videoEl.videoHeight || 720;
+    canvas.width = videoEl.videoWidth || 1920;
+    canvas.height = videoEl.videoHeight || 1080;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
     ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
     const dataUrl = canvas.toDataURL('image/png');
-    setLensPreviewUrl(dataUrl);
+    setScanPreviewUrl(dataUrl);
     stopCamera();
     extractTextFromImage(dataUrl);
   };
 
-  const handleLensFileUpload = (selectedFile) => {
+  const handleScanFileUpload = (selectedFile) => {
     if (!selectedFile) return;
     if (!selectedFile.type.startsWith('image/')) {
       addToast('Please select a valid image of a paper or document.', 'error');
       return;
     }
-    if (lensPreviewUrl && lensPreviewUrl.startsWith('blob:')) {
-      URL.revokeObjectURL(lensPreviewUrl);
+    if (scanPreviewUrl && scanPreviewUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(scanPreviewUrl);
     }
     const objUrl = URL.createObjectURL(selectedFile);
-    setLensPreviewUrl(objUrl);
+    setScanPreviewUrl(objUrl);
     stopCamera();
     extractTextFromImage(selectedFile);
   };
@@ -3004,7 +3076,7 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
     },
   ];
 
-  const handleAnalyze = () => {
+  const handleAnalyze = async () => {
     if (text.trim().length < minChars) {
       setError(`Please enter at least ${minChars} characters (currently ${text.trim().length}).`);
       addToast(`Please enter at least ${minChars} characters.`, 'error');
@@ -3012,30 +3084,39 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
     }
     setError('');
     setStatus('scanning');
-    setProgress(0);
+    setProgress(15);
     setStageIdx(0);
-    const start = Date.now();
-    const duration = 1500;
 
-    const timer = setInterval(() => {
-      const elapsed = Date.now() - start;
-      const pct = Math.min(100, Math.round((elapsed / duration) * 100));
-      setProgress(pct);
-      setStageIdx(Math.min(stages.length - 1, Math.floor((elapsed / duration) * stages.length)));
+    const progressTimer = setInterval(() => {
+      setProgress((prev) => {
+        const next = Math.min(92, prev + 9);
+        setStageIdx(Math.min(stages.length - 1, Math.floor((next / 100) * stages.length)));
+        return next;
+      });
+    }, 160);
 
-      if (elapsed >= duration) {
-        clearInterval(timer);
-        const res = runSimulatedAnalysis({
-          category: 'text',
-          name: `Text Analysis (${wordCount} words)`,
-          textContent: text,
-        });
-        setResult(res);
-        setStatus('result');
-        onSaveScan(res);
-        addToast('Text analysis complete.', 'success');
-      }
-    }, 40);
+    try {
+      const res = await analyzeTextWithBackend(text);
+      clearInterval(progressTimer);
+      setProgress(100);
+      setStageIdx(stages.length - 1);
+      setResult(res);
+      setStatus('result');
+      onSaveScan(res);
+      addToast('NLP Transformer text analysis complete!', 'success');
+    } catch (apiErr) {
+      clearInterval(progressTimer);
+      const fallbackRes = runSimulatedAnalysis({
+        category: 'text',
+        name: `Text Analysis (${wordCount} words)`,
+        textContent: text,
+      });
+      setProgress(100);
+      setResult(fallbackRes);
+      setStatus('result');
+      onSaveScan(fallbackRes);
+      addToast(`Backend offline (${apiErr.message}) — used local stylometric fallback.`, 'info');
+    }
   };
 
   const handleReset = () => {
@@ -3057,24 +3138,24 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Detection Studio
           </button>
           <h1 className="font-display text-2xl sm:text-4xl font-extrabold text-[var(--text-primary)] flex items-center gap-3">
-            <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#B48A3B] to-[#E8CD8A] text-[#090C12] inline-flex items-center justify-center shadow-lg shrink-0">
+            <span className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-[#FF9F1C] to-[#FFD166] text-[#090C12] inline-flex items-center justify-center shadow-lg shrink-0">
               <FileText className="w-5 h-5 sm:w-6 sm:h-6" />
             </span>
             AI Text Detector
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1">
-            Segregated editorial workbench with live stylometric telemetry, Lens paper OCR, and sentence-level inspection.
+            Connected to FastAPI RoBERTa NLP Transformer + Scan Text Here high-accuracy document OCR.
           </p>
         </div>
 
         <div className="flex flex-wrap gap-2 w-full sm:w-auto">
           <button
             type="button"
-            onClick={openLensModal}
+            onClick={openScanTextModal}
             className="csm-rgb-btn flex-1 sm:flex-none px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-[#FFFFFF] inline-flex items-center justify-center gap-2 shadow-md"
           >
             <ScanText className="w-4 h-4" />
-            Scan Paper (Lens)
+            Scan Text Here
           </button>
 
           {sampleTexts.map((sample) => (
@@ -3112,7 +3193,7 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
                   01 // EDITORIAL DOCUMENT INPUT
                 </span>
                 <span className={charCount >= minChars ? 'text-[#10B981]' : 'text-[#D4AF62]'}>
-                  {charCount >= minChars ? 'READY FOR ANALYSIS' : `MIN ${minChars} CHARS`}
+                  {charCount >= minChars ? 'READY FOR NLP ANALYSIS' : `MIN ${minChars} CHARS`}
                 </span>
               </div>
 
@@ -3124,18 +3205,18 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
                     setText(e.target.value);
                     if (error) setError('');
                   }}
-                  placeholder="Paste or type your essay, paragraph, article — or click the Lens icon to scan any paper or document..."
+                  placeholder="Paste or type your essay, paragraph, article — or click 'Scan Text Here' to capture any printed paper or screen..."
                   className="w-full rounded-2xl p-4 sm:p-5 pb-14 bg-[var(--bg-elevated)] border border-[var(--border)] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)]/60 text-sm sm:text-base leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#3B82F6]/60 resize-y"
                 />
 
                 {status === 'idle' && (
                   <button
                     type="button"
-                    onClick={openLensModal}
-                    className="absolute bottom-3.5 right-3.5 px-3 py-1.5 rounded-xl bg-[var(--bg-card)]/95 backdrop-blur-md border border-[#38BDF8]/45 hover:border-[#D4AF62] text-xs font-mono font-bold text-[var(--text-primary)] shadow-lg inline-flex items-center gap-1.5 transition-all hover:scale-105"
+                    onClick={openScanTextModal}
+                    className="absolute bottom-3.5 right-3.5 px-3.5 py-1.5 rounded-xl bg-[var(--bg-card)]/95 backdrop-blur-md border border-[#38BDF8]/45 hover:border-[#D4AF62] text-xs font-mono font-bold text-[var(--text-primary)] shadow-lg inline-flex items-center gap-1.5 transition-all hover:scale-105"
                   >
                     <Camera className="w-3.5 h-3.5 text-[#38BDF8]" />
-                    <span>Lens OCR</span>
+                    <span>Scan Text Here</span>
                   </button>
                 )}
 
@@ -3213,14 +3294,14 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
 
             <div className="csm-card rounded-3xl p-5 bg-[var(--bg-card)] border border-[var(--border)] space-y-3.5">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-[var(--accent-text)] font-bold">
-                <AlignLeft className="w-4 h-4" /> 03 // Stylometric Signals
+                <AlignLeft className="w-4 h-4" /> 03 // NLP &amp; OCR Pipeline
               </div>
               <div className="space-y-2.5 text-xs">
                 {[
-                  { name: 'Lens Paper OCR', desc: 'Extracts printed text directly from photos or camera.' },
-                  { name: 'Perplexity Predictability', desc: 'Measures how statistically predictable word choices are.' },
+                  { name: 'Scan Text Here', desc: 'High-contrast vision OCR extracts printed text from camera or photos.' },
+                  { name: 'RoBERTa NLP Transformer', desc: 'Sliding-window token classifier detects LLM probability.' },
                   { name: 'Sentence Burstiness', desc: 'Tracks natural variation between short and long sentences.' },
-                  { name: 'Segment Highlighting', desc: 'Flags individual sentences in the final breakdown.' },
+                  { name: 'Zero-Width Watermark', desc: 'Detects hidden Unicode steganographic markers.' },
                 ].map((item) => (
                   <div
                     key={item.name}
@@ -3238,7 +3319,7 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
         <ResultsDashboard result={result} onScanAgain={handleReset} themeMode={themeMode} />
       )}
 
-      {lensOpen && (
+      {scanModalOpen && (
         <div className="fixed inset-0 z-[85] bg-[#060913]/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
           <div className="relative max-w-xl w-full rounded-3xl p-5 sm:p-7 bg-[var(--bg-card)] border border-[var(--border)] shadow-2xl space-y-5 csm-page-enter">
             <div className="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border)]">
@@ -3248,7 +3329,7 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
                 </span>
                 <div>
                   <h2 className="font-display text-lg font-extrabold text-[var(--text-primary)]">
-                    CSM Lens Document Scanner
+                    Scan Text Here
                   </h2>
                   <p className="text-xs text-[var(--text-secondary)]">
                     Snap or upload any paper, note, or page to auto-paste text
@@ -3257,7 +3338,7 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
               </div>
               <button
                 type="button"
-                onClick={closeLensModal}
+                onClick={closeScanTextModal}
                 className="p-2 rounded-xl border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[#EF4444]"
               >
                 <X className="w-4 h-4" />
@@ -3265,19 +3346,19 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
             </div>
 
             <input
-              ref={lensFileInputRef}
+              ref={scanFileInputRef}
               type="file"
               accept="image/*"
               capture="environment"
-              onChange={(e) => handleLensFileUpload(e.target.files?.[0])}
+              onChange={(e) => handleScanFileUpload(e.target.files?.[0])}
               className="hidden"
             />
 
             <div className="relative rounded-2xl overflow-hidden bg-[#090C12] border border-[var(--border)] min-h-[250px] flex flex-col items-center justify-center">
               {cameraActive ? (
                 <video ref={videoRef} autoPlay playsInline muted className="w-full max-h-80 object-cover" />
-              ) : lensPreviewUrl ? (
-                <img src={lensPreviewUrl} alt="Document to scan" className="w-full max-h-80 object-contain" />
+              ) : scanPreviewUrl ? (
+                <img src={scanPreviewUrl} alt="Document to scan" className="w-full max-h-80 object-contain" />
               ) : (
                 <div className="p-8 text-center space-y-3">
                   <ScanText className="w-12 h-12 mx-auto text-[#38BDF8]" />
@@ -3329,7 +3410,7 @@ function TextDetectorPage({ onSaveScan, addToast, themeMode, navigate }) {
                   <button
                     type="button"
                     disabled={ocrStatus === 'extracting'}
-                    onClick={() => lensFileInputRef.current?.click()}
+                    onClick={() => scanFileInputRef.current?.click()}
                     className="flex-1 py-3.5 px-5 rounded-xl font-bold text-xs uppercase tracking-wider border border-[var(--border)] bg-[var(--bg-elevated)] text-[var(--text-primary)] hover:border-[#D4AF62] inline-flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     <Upload className="w-4 h-4 text-[#D4AF62]" /> Upload / Snap Photo
@@ -3358,10 +3439,10 @@ function DashboardPage({ history, navigate, onOpenRecord, themeMode }) {
   }, [history]);
 
   const distribution = [
-    { key: 'image', label: 'Image', count: counts.image, color: '#3B82F6' },
-    { key: 'video', label: 'Video', count: counts.video, color: '#6366F1' },
-    { key: 'audio', label: 'Audio', count: counts.audio, color: '#10B981' },
-    { key: 'text', label: 'Text', count: counts.text, color: '#D4AF62' },
+    { key: 'image', label: 'Image', count: counts.image, color: '#00F0FF' },
+    { key: 'video', label: 'Video', count: counts.video, color: '#C084FC' },
+    { key: 'audio', label: 'Audio', count: counts.audio, color: '#00F5A0' },
+    { key: 'text', label: 'Text', count: counts.text, color: '#FF3B9A' },
   ];
 
   const donutSegments = useMemo(() => {
@@ -3385,7 +3466,7 @@ function DashboardPage({ history, navigate, onOpenRecord, themeMode }) {
             Live Local Analytics
           </span>
           <h1 className="font-display text-3xl sm:text-4xl font-extrabold text-[var(--text-primary)] mt-1">
-            CSM KINGS Dashboard
+            OriginX Dashboard
           </h1>
           <p className="text-sm text-[var(--text-secondary)] mt-1">
             All metrics update automatically from your locally persisted scan records.
@@ -3411,11 +3492,11 @@ function DashboardPage({ history, navigate, onOpenRecord, themeMode }) {
 
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-4">
         {[
-          { label: 'Total Scans', value: counts.total, icon: Activity, color: 'from-[#2563EB] via-[#38BDF8] to-[#D4AF62]' },
+          { label: 'Total Scans', value: counts.total, icon: Activity, color: 'from-[#00F0FF] via-[#A855F7] to-[#FF3B9A]' },
           { label: 'Image Scans', value: counts.image, icon: ImageIcon, color: 'from-[#2563EB] to-[#38BDF8]' },
-          { label: 'Video Scans', value: counts.video, icon: Video, color: 'from-[#4F46E5] to-[#818CF8]' },
-          { label: 'Audio Scans', value: counts.audio, icon: AudioWaveform, color: 'from-[#059669] to-[#14B8A6]' },
-          { label: 'Text Scans', value: counts.text, icon: FileText, color: 'from-[#B48A3B] to-[#D4AF62]' },
+          { label: 'Video Scans', value: counts.video, icon: Video, color: 'from-[#8B5CF6] to-[#FF3B9A]' },
+          { label: 'Audio Scans', value: counts.audio, icon: AudioWaveform, color: 'from-[#00D68F] to-[#00F0FF]' },
+          { label: 'Text Scans', value: counts.text, icon: FileText, color: 'from-[#FF9F1C] to-[#FFD166]' },
         ].map((stat, idx) => {
           const Icon = stat.icon;
           return (
@@ -3791,7 +3872,7 @@ function AboutPage() {
           <Users className="w-3.5 h-3.5" /> College Internal Hackathon Team
         </span>
         <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-[var(--text-primary)]">
-          MEET THE MINDS BEHIND <span className="csm-rgb-text">CSM KINGS</span>
+          MEET THE MINDS BEHIND <span className="csm-rgb-text">OriginX</span>
         </h1>
       </ScrollReveal>
 
@@ -3845,24 +3926,24 @@ function HowItWorksPage({ navigate }) {
     },
     {
       num: '02',
-      title: 'UPLOAD OR SCAN PAPER',
-      desc: 'Drag and drop a media file to send to the FastAPI backend, or scan physical papers via Lens OCR.',
+      title: 'UPLOAD OR SCAN TEXT HERE',
+      desc: 'Drag and drop a media file to send to the FastAPI backend, or scan physical papers via Scan Text Here.',
       icon: Upload,
-      gradient: 'from-[#4F46E5] to-[#818CF8]',
+      gradient: 'from-[#8B5CF6] to-[#FF3B9A]',
     },
     {
       num: '03',
-      title: 'WATERMARK & NEURAL INFERENCE',
-      desc: 'The backend inspects C2PA/embedded watermarks alongside ConvNeXt, EfficientNet+BiLSTM, and Wav2Vec 2.0 models.',
+      title: 'C2PA, NLP & NEURAL INFERENCE',
+      desc: 'The backend inspects C2PA provenance and watermarks alongside RoBERTa NLP, ConvNeXt, EfficientNet+BiLSTM, and Wav2Vec 2.0 models.',
       icon: Cpu,
-      gradient: 'from-[#059669] to-[#14B8A6]',
+      gradient: 'from-[#00D68F] to-[#00F0FF]',
     },
     {
       num: '04',
       title: 'VIEW & EXPORT RESULTS',
       desc: 'Explore circular percentage charts, watermark verification badges, history entries, and HTML reports.',
       icon: CheckCircle2,
-      gradient: 'from-[#B48A3B] to-[#D4AF62]',
+      gradient: 'from-[#FF9F1C] to-[#FFD166]',
     },
   ];
 
@@ -3873,7 +3954,7 @@ function HowItWorksPage({ navigate }) {
           Platform Walkthrough
         </span>
         <h1 className="font-display text-3xl sm:text-5xl font-extrabold text-[var(--text-primary)]">
-          How <span className="csm-rgb-text">CSM KINGS</span> Works
+          How <span className="csm-rgb-text">OriginX</span> Works
         </h1>
       </ScrollReveal>
 
@@ -3945,7 +4026,7 @@ function ContactPage({ addToast }) {
               <Mail className="w-3.5 h-3.5" /> Contact Us
             </span>
             <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-[var(--text-primary)]">
-              Get in Touch with CSM KINGS
+              Get in Touch with OriginX
             </h1>
             <div className="space-y-2.5 pt-2 text-xs font-mono">
               {TEAM_MEMBERS.map((member) => (
@@ -4101,7 +4182,7 @@ function App() {
   }, [history]);
 
   useEffect(() => {
-    document.title = 'CSM KINGS — AI Content Detection Platform';
+    document.title = 'OriginX — AI Content Detection Platform';
     let link = document.querySelector("link[rel~='icon']");
     if (!link) {
       link = document.createElement('link');
@@ -4239,7 +4320,7 @@ function App() {
                   onClick={() => navigate(item.path)}
                   className={`px-3 py-2 rounded-xl text-xs font-semibold tracking-wide transition-all inline-flex items-center gap-1.5 ${
                     active
-                      ? 'bg-[#3B82F6]/15 text-[var(--text-primary)] border border-[#3B82F6]/40'
+                      ? 'bg-gradient-to-r from-[#00F0FF]/18 via-[#A855F7]/18 to-[#FF3B9A]/15 text-[var(--text-primary)] border border-[#00F0FF]/45 shadow-[0_0_16px_rgba(0,240,255,0.18)]'
                       : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
                   }`}
                 >
@@ -4303,7 +4384,7 @@ function App() {
                   onClick={() => navigate(item.path)}
                   className={`w-full text-left px-4 py-3 rounded-xl text-sm font-semibold flex items-center justify-between ${
                     route === item.path
-                      ? 'bg-[#3B82F6]/15 text-[var(--text-primary)] border border-[#3B82F6]/40'
+                      ? 'bg-gradient-to-r from-[#00F0FF]/18 via-[#A855F7]/18 to-[#FF3B9A]/15 text-[var(--text-primary)] border border-[#00F0FF]/45 shadow-[0_0_16px_rgba(0,240,255,0.18)]'
                       : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)]'
                   }`}
                 >
@@ -4324,7 +4405,7 @@ function App() {
 
       <footer className="relative z-10 mt-16 border-t border-[var(--border)] bg-[var(--bg-glass)] backdrop-blur-xl">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[var(--text-secondary)]">
-          <span>© {new Date().getFullYear()} CSM KINGS — AI Content Detection Platform.</span>
+          <span>© {new Date().getFullYear()} OriginX — AI Content Detection Platform.</span>
           <span className="font-mono">
             TEAM: <strong className="text-[var(--text-primary)]">ACHYUTH | MAHENDRA | SAI KRISHNA</strong>
           </span>
